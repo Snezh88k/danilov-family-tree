@@ -206,7 +206,7 @@ function mine(){
     gf1:'Тульская обл. (?) · Удельная',gm1:'урожд. Пугачёва · Верещаки',
     gf2:'служил в Германии · Уфа',gm2:'урожд. Еремина · Красноусольский',
     ggf1:'имя по отчеству деда',ggf2:'Верещаки, Брянщина',ggm2:'Верещаки · мать «афганца» Виктора',
-    ggf3:'имя по отчеству деда',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',
+    ggf3:'имя по отчеству деда',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',wife:'жена Алексея',anton:'брат Алексея',sasha:'сестра Алексея',sofia:'дочь Алексея и Александры',
     vitya:'выпуск 1984 · служил в Афганистане',tolya:'брат бабушки Любы'};
   const D0={root:'root',arts:ARTS,people:{
     root:{...base,id:'root',fn:'Алексей',pn:'Алексеевич',born:1995,place:'Норильск',father:'father',mother:'mother',story:'Родился 4 октября 1995 года в Норильске.'},
@@ -228,6 +228,10 @@ function mine(){
     olga:{...base,id:'olga',sex:'f',fn:'Ольга',pn:'Владимировна',ln:'Старкова',father:'gf2',mother:'gm2',story:'Дочь Владимира Георгиевича и Эмилии Михайловны Трефиловых, сестра мамы Галины. Замужем за Владимиром Старковым, у них сын Иван.',notes:'Со слов Алексея, 25.12.2026. Фамилия Старкова — по мужу; девичья — Трефилова. Узнать год рождения и где живёт.'},
     starkovV:{...base,id:'starkovV',fn:'Владимир',ln:'Старков',story:'Муж тёти Ольги, отец Ивана.',notes:'Со слов Алексея, 25.12.2026. Узнать отчество и год рождения.'},
     ivanSt:{...base,id:'ivanSt',fn:'Иван',pn:'Владимирович',ln:'Старков',father:'starkovV',mother:'olga',story:'Сын Ольги и Владимира Старковых, двоюродный брат Алексея.',notes:'Со слов Алексея, 25.12.2026. Отчество — по отцу. Узнать год рождения.'},
+    wife:{...base,id:'wife',sex:'f',fn:'Александра',pn:'Сергеевна',ln:'Борисова',story:'Жена Алексея Алексеевича Данилова, мама Софии.',notes:'Со слов Алексея, 25.12.2026. Узнать год и место рождения, родителей.'},
+    sofia:{...base,id:'sofia',sex:'f',fn:'София',pn:'Алексеевна',ln:'Данилова',father:'root',mother:'wife',story:'Дочь Алексея и Александры.',notes:'Со слов Алексея, 25.12.2026. Отчество и фамилия — по отцу, проверить. Узнать дату рождения.'},
+    anton:{...base,id:'anton',fn:'Антон',pn:'Алексеевич',ln:'Данилов',father:'father',mother:'mother',story:'Родной брат Алексея.',notes:'Со слов Алексея, 25.12.2026. Узнать год рождения.'},
+    sasha:{...base,id:'sasha',sex:'f',fn:'Александра',pn:'Алексеевна',ln:'Данилова',father:'father',mother:'mother',story:'Родная сестра Алексея.',notes:'Со слов Алексея, 25.12.2026. Узнать год рождения; фамилия может быть другой, если замужем.'},
     uncleD:{...base,id:'uncleD',fn:'',ln:'Данилов',father:'ggf1',notes:'Брат Александра Егоровича, отец Вячеслава (Славы). Добавлен 24.12.2026 как связующее звено: имя неизвестно. Предполагается, что Слава — двоюродный брат по отцовской линии (фамилия Данилов); если родство через сестру — исправить.'},
     slava:{...base,id:'slava',fn:'Вячеслав',ln:'Данилов',father:'uncleD',notes:'Двоюродный брат Алексея Александровича — со слов родных, 24.12.2026. В семье — Слава; полное имя Вячеслав (со слов родных, 24.12.2026). Узнать отчество и год рождения.'},
     ggf3:{...base,id:'ggf3',fn:'Георгий',ln:'Трефилов',sources:'Поиск 24.12.2026 (Башкирия): ничего подходящего. На pamyat-naroda.ru 89 записей «Трефилов Георгий», почти все из Пермского края, Удмуртии и Урала, из Башкирии на первых страницах нет. Нужны отчество, год и место рождения.',notes:'Имя взято из отчества сына.'}}};
@@ -237,7 +241,7 @@ function mine(){
 
 /* ---------- хранение ---------- */
 let D;
-const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-35',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-37',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function load(){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('s').objectStore('s').get('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})}catch{}}
 async function save(){try{const db=await idb();const t=db.transaction('s','readwrite');t.objectStore('s').put(D,'d');t.onerror=t.onabort=fail}catch{fail()}}
 const fail=()=>alert('Браузер не смог сохранить изменения. Сохраните копию через меню «Семейное древо».');
@@ -268,7 +272,7 @@ function relation(id,deep=0){
     if(d===2&&g===2)return F('двоюродный брат','двоюродная сестра');
     if(d===2&&g===3)return F('двоюродный дядя','двоюродная тётя');
     if(d===3&&g===3)return F('троюродный брат','троюродная сестра');}
-  if(!deep)for(const k of kids(id)){const sp=k.father===id?k.mother:k.father;if(!sp||!P(sp))continue;const rs=relation(sp,1);if(rs==='родственник')continue;
+  if(!deep)for(const k of kids(id)){const sp=k.father===id?k.mother:k.father;if(!sp||!P(sp))continue;if(sp===D.root)return f?'жена':'муж';const rs=relation(sp,1);if(rs==='родственник')continue;
     const gen={'тётя':'тёти','дядя':'дяди','сестра':'сестры','брат':'брата','мать':'матери','отец':'отца','бабушка':'бабушки','дедушка':'дедушки','двоюродная сестра':'двоюродной сестры','двоюродный брат':'двоюродного брата','двоюродная тётя':'двоюродной тёти','двоюродный дядя':'двоюродного дяди','дочь':'дочери','сын':'сына'}[rs];
     return (f?'жена ':'муж ')+(gen||'('+rs+')')}
   return 'родственник';
@@ -518,8 +522,9 @@ function schemeLayout(){
     let x0=side==='L'?cx+SLOT/2-R:cx-SLOT/2;x0=Math.min(Math.max(x0,left),left+w-R);
     const order=side==='L'?[...S.map(x=>x.id),id]:[id,...S.map(x=>x.id)];
     for(const o of order){if(o===id){pos[id]={x:x0+SLOT/2,g};x0+=SLOT}else{placeDesc(o,x0,g);x0+=dW(o)}}};
-  placeAnc(D.root,0,0,'R');
-  let l=0;for(const k of kids(D.root)){placeDesc(k.id,l,-1);l+=dW(k.id)}
+  placeAnc(D.root,0,0,'L');
+  {let px=pos[D.root].x;for(const q of sps(D.root)){if(done.has(q))continue;done.add(q);px+=SLOT;pos[q]={x:px,g:0}}
+   const rk=kids(D.root),tw=rk.reduce((a,k)=>a+dW(k.id),0);let l=(pos[D.root].x+px)/2-tw/2;for(const k of rk){placeDesc(k.id,l,-1);l+=dW(k.id)}}
   const rest=Object.keys(D.people).filter(id=>!pos[id]);
   const minG0=Math.min(0,...Object.values(pos).map(v=>v.g));rest.forEach((id,i)=>pos[id]={x:SLOT/2+i*SLOT,g:minG0-1});
   const rows={};for(const[id,v]of Object.entries(pos))(rows[v.g]=rows[v.g]||[]).push(id);
