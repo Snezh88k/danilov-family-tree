@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Родословная Даниловых</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Inter:wght@400;500;600&display=swap">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#f7f7f2;--card:#fff;--ink:#1f201c;--mut:#7b7c73;--soft:#ecece5;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2}
+.pill{background:var(--card);border-radius:99px;box-shadow:0 2px 14px #0000000f;display:flex;align-items:center;gap:2px;padding:5px}
+.pill button,.pill select{padding:8px 15px;border-radius:99px;border:0;background:none;cursor:pointer;white-space:nowrap}
+.pill button:hover{background:#f4f4ee}
+.pill button.on{background:var(--soft);font-weight:500}
+.abs{position:fixed;z-index:1000}
+#brand{top:18px;left:18px}#brand button{font:italic 21px var(--serif)}
+#topr{top:18px;right:18px;display:flex;gap:8px}
+#nav{bottom:18px;left:18px}
+#tools{bottom:18px;right:18px;display:flex;gap:8px}
+#sub{top:18px;left:50%;transform:translateX(-50%)}
+.view{position:fixed;inset:0;display:none}.view.on{display:block}
+.scroll{overflow:auto;padding:100px 24px 120px}
+canvas#fan{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#tip{position:fixed;z-index:1100;background:#2b2c28;color:#fff;padding:7px 12px;border-radius:10px;pointer-events:none;display:none;font-size:13px;line-height:1.45;max-width:270px}#tip i{color:#d9dacf}
+#menu{position:fixed;z-index:1200;top:72px;left:18px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002;padding:6px;display:none}
+#menu button{display:block;width:100%;text-align:left;padding:9px 14px;border-radius:10px}#menu button:hover{background:var(--soft)}
+#panel{position:fixed;z-index:1100;top:12px;bottom:12px;right:12px;width:min(450px,calc(100% - 24px));background:#fdfdfa;border-radius:24px;box-shadow:0 10px 50px #0000001f;overflow:auto;padding:22px;transform:translateX(110%);transition:transform .28s}
+#panel.on{transform:none}#panel>p{white-space:pre-line}
+.x{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--soft)}
+.head{display:flex;gap:18px;align-items:center;margin:30px 0 18px}
+.ava{width:82px;height:82px;flex:none;border-radius:50%;background:#e6e8da;display:grid;place-items:center;font:italic 28px var(--serif);background-size:cover;background-position:center;cursor:pointer}
+.ava.s{width:40px;height:40px;font-size:15px;cursor:inherit}
+.head h2{font-size:28px}.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:99px;background:var(--soft);text-align:center}
+.btn.dark{background:#20211d;color:#fff}.row>.btn{flex:1}
+.seg{display:flex;background:var(--soft);border-radius:99px;padding:4px;margin:16px 0}
+.seg button{flex:1;padding:6px;border-radius:99px}.seg button.on{background:#fff}
+h3{font-size:19px;margin:22px 0 10px}
+.strip{display:flex;gap:8px;overflow:auto}
+.thumb{width:92px;height:92px;flex:none;object-fit:cover;border-radius:10px;cursor:pointer;background:var(--soft)}
+.ev{border-left:1px solid #dcdcd2;padding:0 0 16px 16px;position:relative}
+.ev:before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;border-radius:50%;background:#b7b8ac}
+.ev b{display:block;font-weight:600}
+.person{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:14px}.person:hover{background:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:38px 28px;max-width:1200px;margin:auto;align-items:center}
+.gal figure{cursor:pointer;text-align:center}.gal img{max-width:100%;max-height:200px;box-shadow:0 3px 16px #0002;transition:transform .2s}.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{font-size:12px;color:var(--mut);margin-top:8px}
+.tl{max-width:760px;margin:auto}
+.tl article{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:22px 0;cursor:pointer}
+.tl time{font:26px var(--serif);color:var(--mut)}.tl h2{font-size:23px;margin-bottom:6px}
+.story{max-width:620px;margin:auto;font:17px/1.75 var(--serif)}
+.story h1{font-size:44px;text-align:center;margin-bottom:50px}
+.story h2{font-size:27px;text-align:center;margin-bottom:22px}
+.story .ch{text-align:center;color:#4b7d86;font-style:italic;font-size:14px;margin-top:56px}
+.story p{margin-bottom:16px}.story a{color:inherit;text-decoration:underline;text-decoration-color:#bbb;cursor:pointer}
+#v-scheme{overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(#e2e2d9 1px,transparent 1.2px) 0 0/24px 24px,var(--bg)}
+#v-scheme.drag{cursor:grabbing}
+#sch{position:absolute;left:0;top:0;transform-origin:0 0}
+#sch svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.sc{position:absolute;width:200px;height:118px;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0000000d,0 0 0 1px #e4e4dc;padding:9px 12px;cursor:pointer;overflow:hidden;border-top:4px solid #9db4c0;transition:box-shadow .15s,transform .15s}
+.sc.f{border-top-color:#d3a3a0}
+.sc:hover{box-shadow:0 8px 24px #0000001c,0 0 0 1px #cfcfc5;transform:translateY(-2px)}
+.sc.side{background:#fafaf5}
+.sc.me{background:#23241f;color:#fff;box-shadow:0 6px 24px #0003}
+.sc.hl{box-shadow:0 0 0 3px #c9a227,0 8px 24px #0002}
+.sc-r{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-n{display:flex;gap:9px;align-items:center;margin:5px 0 4px}
+.sc-a{width:36px;height:36px;flex:none;border-radius:50%;background:#e6e8da;display:grid;place-items:center;font:italic 14px var(--serif);background-size:cover;background-position:center;color:#1f201c}
+.sc-n div{min-width:0}
+.sc-n b{display:block;font:500 15px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-n span{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-y{font-size:12px;color:var(--mut)}
+.sc-b{font-size:11.5px;font-style:italic;color:#5d5e56;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:34px}
+.sc.me .sc-r,.sc.me .sc-y{color:#b9bab0}.sc.me .sc-b{color:#d9dacf}
+.sc-d{position:absolute;right:8px;bottom:7px;font-size:11px;background:var(--soft);border-radius:99px;padding:1px 7px;color:#4b4c45}
+.sc-g{position:absolute;width:170px;text-align:right;font:italic 16px var(--serif);color:var(--mut);line-height:1.2}
+.sc-g small{display:block;font:11px Inter,system-ui,sans-serif;font-style:normal;color:#a2a399;margin-top:3px}
+#v-tree,#v-scheme{background-color:var(--bg)}
+#map{position:absolute;inset:0;background:#dde8ea}
+.leaflet-tooltip.city{background:none;border:0;box-shadow:none;padding:0;font-weight:500;text-shadow:0 0 3px #fff,0 0 3px #fff}.city:before{display:none}
+.mk{background:#3d4c4a;color:#fff;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:12px;box-shadow:0 2px 8px #0003}
+#viewer{position:fixed;inset:0;z-index:1300;background:#161613;color:#eee;display:none;grid-template-columns:1fr minmax(280px,380px)}
+#viewer.on{display:grid}
+#viewer .stage{display:grid;place-items:center;overflow:auto;padding:60px;min-height:0}
+#viewer img{max-width:100%;max-height:80vh}
+#viewer aside{background:#1f1f1b;margin:12px;border-radius:20px;padding:24px;overflow:auto;white-space:pre-wrap}
+#viewer .btn{background:#2d2d28}
+dialog{margin:auto;border:0;border-radius:22px;padding:24px;width:min(520px,94vw);max-height:90vh;box-shadow:0 20px 70px #0004}
+dialog::backdrop{background:#0005}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:10px}
+dialog input,dialog select,dialog textarea{display:block;width:100%;padding:9px 12px;border:1px solid #ddddd3;border-radius:10px;font-size:14px;color:var(--ink);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#results{max-height:50vh;overflow:auto;margin-top:10px}
+@media(max-width:800px){#nav{left:8px;right:8px;bottom:8px;justify-content:center;overflow:auto}#nav button{padding:8px 9px}#tools{bottom:70px;right:8px}#sub{top:74px}#viewer.on{grid-template-columns:1fr;grid-template-rows:55% 45%}}
+</style>
+</head>
+<body>
+<section class="view on" id="v-tree"><canvas id="fan"></canvas></section>
+<section class="view" id="v-scheme"><div id="sch"></div></section>
+<section class="view scroll" id="v-arch"></section>
+<section class="view scroll" id="v-time"></section>
+<section class="view" id="v-places"><div id="map"></div></section>
+<section class="view scroll" id="v-story"></section>
+
+<div class="abs pill" id="brand"><button id="bbrand">Семейное древо ▾</button></div>
+<div class="abs" id="topr"><div class="pill"><button id="bsearch">⌕ Поиск <span class="mut">Ctrl K</span></button></div><div class="pill"><button id="badd" title="Добавить">＋</button></div></div>
+<div class="abs pill" id="nav">
+  <button data-v="scheme">Схема</button><button data-v="tree" class="on">Веер</button><button data-v="arch">Архив</button><button data-v="time">Хроника</button><button data-v="places">Места</button><button data-v="story">История</button>
+</div>
+<div class="abs" id="tools">
+  <div class="pill" id="treetools"><select id="gens" title="Поколения"></select><select id="shape"><option value="210">Веер</option><option value="180">Полукруг</option><option value="360">Круг</option></select></div>
+  <div class="pill" id="zoomtools"><button id="zout">−</button><button id="zfit" title="Вписать в экран">100%</button><button id="zin">＋</button></div>
+  <div class="pill"><button id="full" title="На весь экран">⛶</button></div>
+</div>
+<div id="menu">
+  <button data-m="export">Сохранить копию (JSON)</button>
+  <button data-m="import">Загрузить из файла</button>
+  <button data-m="new">Начать своё древо</button>
+  <button data-m="demo">Вернуть демо-семью</button>
+</div>
+<div id="tip"></div>
+<aside id="panel"></aside>
+<div id="viewer"></div>
+<dialog id="dlg"></dialog>
+<input type="file" id="file" hidden>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const CITIES={'Москва':[55.75,37.62],'Санкт-Петербург':[59.94,30.31],'Тула':[54.19,37.62],'Калуга':[54.51,36.26],'Рязань':[54.63,39.74],'Тверь':[56.86,35.9],'Ярославль':[57.63,39.87],'Кострома':[57.77,40.93],'Вологда':[59.22,39.89],'Нижний Новгород':[56.33,44.0],'Казань':[55.8,49.11],'Самара':[53.2,50.15],'Саратов':[51.53,46.03],'Пенза':[53.2,45.0],'Воронеж':[51.66,39.2],'Курск':[51.73,36.19],'Орёл':[52.97,36.07],'Смоленск':[54.78,32.05],'Пермь':[58.01,56.23],'Екатеринбург':[56.84,60.6],'Уфа':[54.73,55.97],'Омск':[54.99,73.37],'Томск':[56.5,84.97],'Новосибирск':[55.03,82.92],'Красноярск':[56.01,92.87],'Иркутск':[52.29,104.28],'Владивосток':[43.12,131.89],'Архангельск':[64.54,40.54],'Ростов-на-Дону':[47.23,39.72],'Краснодар':[45.04,38.98],'Волгоград':[48.71,44.51],'Киев':[50.45,30.52],'Минск':[53.9,27.57],'Харьков':[49.99,36.23],'Одесса':[46.48,30.73],'Алматы':[43.24,76.89],'Ташкент':[41.3,69.24],'Норильск':[69.35,88.2],'Рязанская область':[54.4,40.6],'Тульская область':[53.9,37.6],'Красноусольский':[53.89,56.49],'Табынское':[53.79,56.39],'Носачевка, Смелянский р-н':[49.27,31.93],'Верещаки, Брянская область':[52.9,33.4]};
+
+/* ---------- демо-семья (все люди выдуманы) ---------- */
+function demo(){
+  let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, pick=a=>a[rnd()*a.length|0];
+  const M=['Иван','Пётр','Алексей','Николай','Василий','Фёдор','Михаил','Андрей','Григорий','Степан','Павел','Сергей','Дмитрий','Егор','Яков','Тимофей'];
+  const F=['Анна','Мария','Екатерина','Прасковья','Ольга','Татьяна','Евдокия','Наталья','Елизавета','Ксения','Дарья','Агафья','Вера','Надежда','Софья','Марфа'];
+  const S=['Соколов','Воронцов','Лебедев','Морозов','Зайцев','Орлов','Беляев','Громов','Тихонов','Ершов','Фролов','Киселёв','Марков','Гусев','Титов','Крылов'];
+  const patr=(n,f)=>{const irr={'Николай':['Николаевич','Николаевна'],'Пётр':['Петрович','Петровна'],'Павел':['Павлович','Павловна'],'Яков':['Яковлевич','Яковлевна'],'Михаил':['Михайлович','Михайловна'],'Фёдор':['Фёдорович','Фёдоровна'],'Егор':['Егорович','Егоровна']};
+    if(irr[n])return irr[n][f?1:0];
+    if(/ий$/.test(n))return n.slice(0,-2)+(/(ил|ор)ий$/.test(n)?'ьев':'ьев')+(f?'на':'ич');
+    if(/ей$/.test(n))return n.slice(0,-2)+'еев'+(f?'на':'ич');
+    if(n==='Степан')return f?'Степановна':'Степанович';
+    return n+(f?'овна':'ович');};
+  const jobs=['крестьянин','кузнец','плотник','мельник','учитель','ямщик','портной','писарь','бондарь','машинист'];
+  const cities=Object.keys(CITIES).slice(2,22);
+  const people={};
+  function make(gen,sex,year,sur,place){
+    const id=gen===0?'root':uid(), f=sex==='f';
+    const p={id,sex,fn:gen===0?'Алексей':pick(f?F:M),ln:f?sur+'а':sur,pn:'',born:year,died:gen<2?'':year+48+(rnd()*35|0),place,father:'',mother:'',story:'',notes:'',sources:'',photo:'',events:[]};
+    people[id]=p;
+    const depth=gen<4?true:rnd()<(gen<6?.82:.6);
+    if(gen<7&&depth){
+      const fp=rnd()<.6?place:pick(cities), mp=rnd()<.55?place:pick(cities);
+      const fa=make(gen+1,'m',year-23-(rnd()*12|0),sur,fp), ms=pick(S.filter(x=>x!==sur)), mo=make(gen+1,'f',year-20-(rnd()*11|0),ms,mp);
+      p.father=fa.id;p.mother=mo.id;p.pn=patr(fa.fn,f);
+      mo.married=fa.ln;
+    } else p.pn=patr(pick(M),f);
+    if(gen>1){const j=f?'вела хозяйство':'работал: '+pick(jobs);
+      p.story=`${p.fn} ${f?'родилась':'родился'} около ${year} года (${place}). В семейных записях сказано, что ${f?'она':'он'} ${j}.`;}
+    return p;
+  }
+  make(0,'m',1995,'Соколов','Москва');
+  people.root.story='Отсюда начинается древо. Это демонстрационная семья: все имена и события выдуманы. Нажмите «Начать своё древо», чтобы внести свою.';
+  const a=[], chain=[]; let c=people.root; while(c&&c.father){c=people[c.father];chain.push(c)}
+  const kinds=[['Метрическая запись о рождении','born'],['Ревизская сказка','born'],['Письмо домой','born'],['Свидетельство о браке','born']];
+  Object.values(people).filter(p=>p.born<1945).slice(0,60).concat(chain).forEach((p,i)=>{ if(i%3&&!chain.includes(p))return;
+    const k=kinds[i%4], y=p.born+(i%4?20:0);
+    const text=`${k[0]}\n${y} год, ${p.place}\n\n${p.fn} ${p.pn} ${p.ln}.\nЗапись составлена для демонстрации и не является настоящим документом.`;
+    a.push({id:uid(),who:p.id,title:k[0],year:y,text,img:scan(k[0],p,y,i)});
+  });
+  return {people,root:'root',arts:a};
+}
+function scan(title,p,y,i){
+  const c=document.createElement('canvas'),w=c.width=i%3===2?520:360,h=c.height=i%3===2?340:500,x=c.getContext('2d');
+  x.fillStyle=['#efe6cc','#f3efe2','#e8dcc0'][i%3];x.fillRect(0,0,w,h);
+  x.strokeStyle='#8d7c5a55';x.strokeRect(16,16,w-32,h-32);
+  x.fillStyle='#4a3b26';x.textAlign='center';x.font='italic 24px Georgia';x.fillText(title,w/2,58,w-50);
+  x.font='italic 18px Georgia';x.fillText(`${p.fn} ${p.pn} ${p.ln}`,w/2,94,w-50);x.fillText(`${y} год · ${p.place}`,w/2,122,w-50);
+  x.strokeStyle='#5a49305a';let s=i+3;
+  for(let yy=160;yy<h-50;yy+=24){x.beginPath();x.moveTo(36,yy);for(let xx=36;xx<w-36-(s*37%90);xx+=7){s=(s*31+7)%101;x.quadraticCurveTo(xx+3,yy-8+s%13,xx+7,yy+(s%5)-2)}x.stroke()}
+  x.save();x.translate(w/2,h/2+40);x.rotate(-.5);x.font='600 54px sans-serif';x.fillStyle='#9b3a2a33';x.fillText('ОБРАЗЕЦ',0,0);x.restore();
+  return c.toDataURL('image/jpeg',.8);
+}
+
+function mine(){
+  const ARTS=[
+    {id:'a_er1',who:'ggf4',year:1942,img:'dokumenty/eremin-kartochka-licevaya.jpg',title:'Карточка военнопленного офицера — лицевая сторона',text:'Картотека военнопленных офицеров, ЦАМО.\n\nФамилия: Еремин (Eremin)\nИмя: Михаил\nДата рождения: 22.11.1912\nМесто рождения: г. Елабуга\nЛагерь: шталаг IX C (переведён из лагеря IX A), доставлен 18.3.1943\nЗвание: техник-интендант 2 ранга\nЧасть: 262-я пехотная (стрелковая) дивизия\nЛагерный номер: IX A — 75813\n\nИсточник: https://obd-memorial.ru/html/info.htm?id=272104693'},
+    {id:'a_er2',who:'ggf4',year:1942,img:'dokumenty/eremin-kartochka-oborot.jpg',title:'Карточка военнопленного офицера — оборот',text:'Имя отца: Аким\nИмя матери: Еремина\nАдрес ближайших родственников: Еремина Афанасья (?), Татарская ССР, г. Елабуга, Московская ул., № 30\nПрофессия: бухгалтер\nКогда и где попал в плен: 29.7.1942, Ржев\n\nИсточник: https://obd-memorial.ru/html/info.htm?id=272104693'},
+    {id:'a_vi1',who:'vitya',year:1984,img:'dokumenty/vereshaki-shkola-s3.jpg',title:'«Выпускники Верещакской школы — солдаты Афганской войны», с. 3',text:'Школьный материал (учитель О. Литвинова). На этой странице — Виктор Пугачёв: окончил школу в 1984 году, курсы механизаторов, служил в Афганистане. Ниже школа благодарит матерей солдат, среди них Анастасия Ивановна Пугачёва.\n\nИсточник: https://sh-vereshhakskaya-r15.gosweb.gosuslugi.ru/netcat_files/33/377/2_6.pdf'},
+    {id:'a_vi2',who:'vitya',year:1985,img:'dokumenty/foto-mozhet-byt-viktor.jpg',title:'Два неподписанных фото солдат (с. 5) — может быть, Виктор',text:'Снимки из того же школьного материала, страница 5. Подписей нет — показать родным, нет ли на них Виктора.'},
+    {id:'a_zi1',who:'ggm4',year:1945,img:'dokumenty/zinaida-akt-medal-1945.jpg',title:'Акт о вручении медали «За победу над Германией», сентябрь 1945',text:'Помощник начальника Главного морского штаба ВМФ контр-адмирал вручил медали «За победу над Германией в Великой Отечественной войне 1941–1945 гг.» вольнонаёмному составу Главного морского штаба ВМФ (по указу от 9 мая 1945 г.).\n\n№ 5: Еремина Зинаида Андреевна — машинистка старшая секретного отдела Оперативного управления, удостоверение Г-0111951.\n\nИсточник: pamyat-naroda.ru (снимок прислала Галина Владимировна).'},
+    {id:'a_zi2',who:'ggm4',year:1930,img:'dokumenty/zinaida-foto.jpg',title:'Зинаида Андреевна в молодости',text:'Из семейного архива, прислала Галина Владимировна. На фото Зинаида Андреевна (урожд. Корнева) — подтвердили родные.'},
+    {id:'a_an1',who:'ggm2',year:1984,img:'dokumenty/vereshaki-shkola-s3.jpg',title:'Упоминание Анастасии Ивановны Пугачёвой',text:'В школьном материале о выпускниках-«афганцах» школа низко кланяется матерям солдат, в том числе Анастасии Ивановне Пугачёвой, — матери Виктора.\n\nИсточник: https://sh-vereshhakskaya-r15.gosweb.gosuslugi.ru/netcat_files/33/377/2_6.pdf'}
+  ];
+  
+  const base={pn:'',born:'',died:'',place:'',father:'',mother:'',story:'',notes:'',sources:'',photo:'',events:[],sex:'m',ln:'Данилов'};
+  const BRIEF={root:'Норильск',father:'',mother:'урожд. Трефилова',
+    gf1:'Тульская обл. (?) · Удельная',gm1:'урожд. Пугачёва · Верещаки',
+    gf2:'служил в Германии · Уфа',gm2:'урожд. Еремина · Красноусольский',
+    ggf1:'имя по отчеству деда',ggf2:'Верещаки, Брянщина',ggm2:'Верещаки · мать «афганца» Виктора',
+    ggf3:'имя по отчеству деда',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',
+    vitya:'выпуск 1984 · служил в Афганистане',tolya:'брат бабушки Любы'};
+  const D0={root:'root',arts:ARTS,people:{
+    root:{...base,id:'root',fn:'Алексей',pn:'Алексеевич',born:1995,place:'Норильск',father:'father',mother:'mother',story:'Родился 4 октября 1995 года в Норильске.'},
+    father:{...base,id:'father',fn:'Алексей',pn:'Александрович',born:1976,father:'gf1',mother:'gm1',story:'Родился 17 мая 1976 года.'},
+    mother:{...base,id:'mother',sex:'f',fn:'Галина',pn:'Владимировна',ln:'Данилова',born:1967,father:'gf2',mother:'gm2',story:'Родилась 13 февраля 1967 года.',notes:'Девичья фамилия — Трефилова.'},
+    gf1:{...base,id:'gf1',fn:'Александр',pn:'Егорович',born:1955,father:'ggf1',place:'Тульская область',notes:'Место рождения — Тульская область, «кажется» (со слов родных, 24.12.2026). Раньше называли Рязанскую область — уточнить. Узнать район или село. Живёт в Удельной.'},
+    gm1:{...base,id:'gm1',sex:'f',fn:'Любовь',pn:'Ивановна',ln:'Данилова',born:1957,father:'ggf2',mother:'ggm2',place:'Верещаки, Брянская область',story:'Бабушка по отцу, до замужества Пугачева. Связана с деревней Верещаки Брянской области.',notes:'Год рождения примерный — «приблизительно 57» (со слов родных, 24.12.2026). Живёт в Удельной. Уточнить, родилась ли в Верещаках. Точка на карте поставлена приблизительно.'},
+    tolya:{...base,id:'tolya',fn:'Анатолий',pn:'Иванович',ln:'Пугачев',father:'ggf2',mother:'ggm2',notes:'Брат Любови Ивановны, в семье называют Толя. Отчество предположено.'},
+    vitya:{...base,id:'vitya',fn:'Виктор',pn:'Иванович',ln:'Пугачев',father:'ggf2',mother:'ggm2',place:'Верещаки, Брянская область',story:'Окончил Верещакскую школу в 1984 году, затем курсы механизаторов. В восемнадцать лет попал на войну в Афганистане и, как пишет школа, «с честью выполнил свой солдатский долг».',notes:'В семье — Витя. Что в школьном материале именно он, подтвердил Алексей 24.12.2026. Родился примерно в 1966 году — уточнить точную дату. Подписанного фото Виктора в школьном документе нет; на с. 5 есть два неподписанных снимка солдат — показать родным, нет ли там его.',sources:'Источник: «Выпускники Верещакской школы — солдаты Афганской войны», материал Верещакской средней школы (учитель О. Литвинова): https://sh-vereshhakskaya-r15.gosweb.gosuslugi.ru/netcat_files/33/377/2_6.pdf'},
+    ggm2:{...base,id:'ggm2',sex:'f',fn:'Анастасия',pn:'Ивановна',ln:'Пугачева',place:'Верещаки, Брянская область',story:'Школа в Верещаках благодарит её среди матерей ребят, служивших в Афганистане: её сын Виктор Иванович Пугачёв воевал там в 1980-х.',notes:'В семье — Настя. Отчество Ивановна — из школьного материала о её сыне Викторе (подтверждено семьёй 24.12.2026). Узнать девичью фамилию и год рождения.',sources:'Источник: «Выпускники Верещакской школы — солдаты Афганской войны», материал Верещакской средней школы (учитель О. Литвинова): https://sh-vereshhakskaya-r15.gosweb.gosuslugi.ru/netcat_files/33/377/2_6.pdf'},
+    ggf2:{...base,id:'ggf2',fn:'Иван',ln:'Пугачев',place:'Верещаки, Брянская область',notes:'Имя взято из отчества дочери. Узнать отчество и год рождения — без них в базах его не найти.',sources:'На pamyat-naroda.ru из Верещаков 88 записей Пугачевых, из них Иванов: Данилович 1912, Моисеевич 1906, Федорович 1915, Михайлович 1918, Алексеевич 1921, Егорович 1923, Тарасович 1925, Елисеевич 1927. Кто из них прадед — не понять без его отчества и года рождения (24.12.2026). Поиск 24.12.2026. Пугачевых в Верещаках много («Пугачей богато»), поэтому совпадение фамилии ничего не доказывает.\n\n1) Пугачев Иван Данилович, 1912 г. р., пропал без вести в 1944 г. — скорее всего НЕ прадед: дочь Любовь родилась примерно в 1950-х.\n\n2) Семья Героя Советского Союза Фёдора Ивановича Пугачева (род. 27.03.1954, Верещаки): отец Иван Елисеевич, мать Ульяна Фёдоровна, сестра Лидия, два брата. Мать не Настя — вероятно, другая семья, но могут быть родственники. Источник: nowbibl.ru/heroes/Pugachev.html'},
+    ggf1:{...base,id:'ggf1',fn:'Егор',sources:'Поиск 24.12.2026 (Тульская и Рязанская области): ничего подходящего. Нужны отчество и год рождения.',notes:'Имя взято из отчества сына. Фамилия предположительная.'},
+    gf2:{...base,id:'gf2',fn:'Владимир',pn:'Георгиевич',ln:'Трефилов',father:'ggf3',story:'Служил в Германии. Живёт в Уфе.',notes:'Отчество — со слов родных, 24.12.2026. Узнать год и место рождения.'},
+    gm2:{...base,id:'gm2',sex:'f',fn:'Эмилия',pn:'Михайловна',ln:'Трефилова',born:1938,father:'ggf4',mother:'ggm4',place:'Красноусольский',story:'Урождённая Еремина. Родилась 27 января 1938 года в рабочем посёлке Красноусольский (Гафурийский район, Башкирия).',notes:'Фамилия Трефилова — по мужу, предположительно. Дата рождения — со слов родных, 24.12.2026. Родители — Михаил Акимович Еремин и Зинаида Андреевна Корнева (1912) — со слов дочери Галины, 25.12.2026. Брат Борис — со слов родных.'},
+    ggf4:{...base,id:'ggf4',fn:'Михаил',pn:'Акимович',ln:'Еремин',born:1912,father:'akimEr',place:'Покровское, Елабужский р-н',story:'Родился 22 ноября 1912 года в селе Покровское Елабужского района Татарии. По профессии бухгалтер. В армии с 12 декабря 1934 года, призван Стерлитамакским горвоенкоматом Башкирской АССР. Техник-интендант 2 ранга 262-й стрелковой дивизии 39-й армии. 29 июля 1942 года под Ржевом попал в немецкий плен. Был в лагерях для офицеров шталаг IX A и шталаг IX C (Германия), лагерный номер 75813. Освобождён в апреле 1945 года. После войны служил в 148-м армейском запасном стрелковом полку, лейтенант интендантской службы, уволен 8 ноября 1945 года. В 1985 году награждён орденом Отечественной войны II степени.\n\nГДЕ И КАК ОН ВОЕВАЛ. 262-я стрелковая дивизия сформирована летом 1941 года во Владимире. Осенью 1941 года воевала под Старой Руссой, затем на Калининском фронте (Калининская оборонительная и наступательная операции). Зиму 1941–1942 гг. провела в составе 39-й армии Калининского фронта (командующий фронтом — генерал И. С. Конев, армией — генерал-лейтенант И. И. Масленников). Командир дивизии — полковник, с мая 1942 г. генерал-майор В. А. Горбачёв. Зимой 39-я армия прорвалась глубоко в тыл немцам западнее Ржева и Сычёвки и вместе с 11-м кавалерийским корпусом удерживала выступ у Холм-Жирковского и Белого.\n\nКТО БЫЛ ПРОТИВ. 2 июля 1942 года немецкая 9-я армия генерала Вальтера Моделя (группа армий «Центр») начала операцию «Зейдлиц», чтобы срезать этот выступ: с севера из района Оленино наступал XXIII армейский корпус, с юга — танковые дивизии (1-я, 2-я, 5-я, 20-я), всего около 10 пехотных и 4 танковые дивизии и кавалерийская бригада фон дер Медена. 6 июля немецкие клинья сомкнулись, 39-я армия и 11-й кавкорпус оказались в окружении. Официально операция закончилась 12 июля, но окружённые ещё недели пробивались к своим; Масленников был ранен и вывезен на самолёте, его заместитель генерал Богданов погиб. По данным Калининского фронта, из котла вышло около 7 тысяч человек; пропавшими без вести 39-я армия потеряла 22 749 человек — большинство попало в плен. Из 262-й дивизии, по журналу боевых действий, выходили лишь отдельные люди и подразделения.\n\nПЛЕН. Михаил Акимович попал в плен 29 июля 1942 года — в немецкой карточке место пленения записано как «Ржев», то есть ржевское направление. Судя по дате и по части, это конец боёв окружённой 39-й армии: он, вероятно, попал в плен при попытке выйти из котла (это вывод по совпадению дат, документа о самих обстоятельствах нет). Дома его считали пропавшим без вести (приказ об исключении из списков — 27.08.1942). Был в офицерских лагерях: шталаг IX A (Цигенхайн, Гессен), с 18 марта 1943 г. — шталаг IX C (Бад-Зульца, Тюрингия). Освобождён в апреле 1945 года, когда эти места заняли союзные войска.',notes:'Имя, отчество и плен — со слов Галины Владимировны, 25.12.2026. Найден на «Памяти народа» и в ОБД «Мемориал» 25.12.2026. Это почти наверняка он: те же имя и отчество, Михаил Акимович, был в немецком плену, жена Зинаида того же 1912 года, призван в Башкирии (Стерлитамак), а бабушка родилась в 1938 году в Красноусольском, рядом со Стерлитамаком. Оговорка: в карточке военнопленного ближайшей родственницей указана Еремина Афанасья (имя читается неуверенно), Елабуга, ул. Московская, 30 — вероятно, его мать, а не жена. Фото, о котором говорит Галина, — видимо, на немецкой персональной карточке; в найденной карточке ЦАМО фото нет. Раньше прадедом ошибочно считали Михаила Ивановича Еремкина (1896–1944) из Табынского — это другой человек.',sources:'Память народа, сводная (6 документов): https://pamyat-naroda.ru/heroes/person-hero91757856/ — учётно-послужная картотека; приказ об исключении из списков (ЦАМО ф. 56, оп. 12220, д. 60, пропал без вести 27.08.1942); картотека РГВА (попал в плен, освобождён); ЦАМО ф. 33, оп. 563783, д. 38; юбилейная картотека награждений (орден Отечественной войны II ст., 23.12.1985). Карточка военнопленного офицера (ЦАМО, картотека военнопленных офицеров): https://pamyat-naroda.ru/heroes/memorial-chelovek_plen272104693/ и https://obd-memorial.ru/html/info.htm?id=272104693 — на обороте: имя отца Аким, мать Еремина, адрес родных: Еремина Афанасья (?), Татарская ССР, г. Елабуга, Московская ул., 30; профессия бухгалтер; пленён 29.7.42 под Ржевом. Скан оборота сохранён: dokumenty/eremin-kartochka-oborot.jpg.\n\nО боях: 262-я стрелковая дивизия — https://en.wikipedia.org/wiki/262nd_Rifle_Division ; операция «Зейдлиц» (июль 1942), состав сторон, потери, упоминание выхода из окружения людей 262-й сд — https://en.wikipedia.org/wiki/Operation_%22Seydlitz%22 . Проверить подробно: журнал боевых действий 262 сд за июль 1942 г. на pamyat-naroda.ru (раздел «Документы частей»).',events:[{y:1912,t:'Родился',d:'с. Покровское, Елабужский р-н'},{y:1934,t:'Призван в армию',d:'Стерлитамакский ГВК'},{y:1941,t:'Зима 1941–42: 262 сд в составе 39-й армии в тылу немцев у Холм-Жирковского',d:'Калининский фронт'},{y:1942,t:'Июль: немецкая операция «Зейдлиц», 39-я армия в окружении',d:'9-я армия Моделя против 39-й армии Масленникова'},{y:1942,t:'Попал в плен под Ржевом (29 июля)',d:'262 сд, 39 армия'},{y:1942,t:'Исключён из списков как пропавший без вести (27 августа)',d:'ЦАМО ф. 56'},{y:1943,t:'Шталаг IX C (с 18 марта)',d:'Германия'},{y:1945,t:'Освобождён из плена (апрель)',d:''},{y:1985,t:'Орден Отечественной войны II степени',d:''}]},
+    akimEr:{...base,id:'akimEr',fn:'Аким',ln:'Еремин',story:'Отец Михаила Акимовича Еремина. Имя записано в немецкой карточке военнопленного сына.',notes:'Семья, вероятно, из села Покровское Елабужского района Татарии; в 1942 году родные Михаила жили в Елабуге, на Московской улице, 30.',sources:'Карточка военнопленного М. А. Еремина, оборот (ЦАМО): https://obd-memorial.ru/html/info.htm?id=272104693'},
+    ggm4:{...base,id:'ggm4',sex:'f',fn:'Зинаида',pn:'Андреевна',ln:'Еремина',born:1912,photo:'dokumenty/zinaida-portret.jpg',story:'Урождённая Корнева. Родилась в 1912 году. Мать бабушки Эмилии. В войну работала вольнонаёмной старшей машинисткой секретного отдела Оперативного управления Главного морского штаба ВМФ. В сентябре 1945 года награждена медалью «За победу над Германией в Великой Отечественной войне 1941–1945 гг.» (удостоверение Г-0111951).',notes:'Со слов Галины Владимировны, 25.12.2026. Акт о вручении медали и фото прислала Галина 25.12.2026. Что на фото Зинаида Андреевна, подтвердил Алексей 25.12.2026. Главный морской штаб в войну — Москва; Михаил Акимович после плена тоже записан в документе Ухтомского РВК Московской области. Узнать место рождения и годы жизни.',sources:'Акт о вручении медалей «За победу над Германией» вольнонаёмному составу Главного морского штаба ВМФ, сентябрь 1945 г., № 5 в списке (pamyat-naroda.ru, снимок прислала Галина).',events:[{y:1945,t:'Медаль «За победу над Германией»',d:'Главный морской штаб ВМФ'}]},
+    borisEr:{...base,id:'borisEr',fn:'Борис',pn:'Михайлович',ln:'Еремин',father:'ggf4',mother:'ggm4',story:'Брат бабушки Эмилии.',notes:'Брат бабушки Эмилии — со слов родных, 24.12.2026. Сын Михаила Акимовича Еремина и Зинаиды Андреевны Корневой. Узнать год рождения и где жил.'},
+    uncleD:{...base,id:'uncleD',fn:'',ln:'Данилов',father:'ggf1',notes:'Брат Александра Егоровича, отец Вячеслава (Славы). Добавлен 24.12.2026 как связующее звено: имя неизвестно. Предполагается, что Слава — двоюродный брат по отцовской линии (фамилия Данилов); если родство через сестру — исправить.'},
+    slava:{...base,id:'slava',fn:'Вячеслав',ln:'Данилов',father:'uncleD',notes:'Двоюродный брат Алексея Александровича — со слов родных, 24.12.2026. В семье — Слава; полное имя Вячеслав (со слов родных, 24.12.2026). Узнать отчество и год рождения.'},
+    ggf3:{...base,id:'ggf3',fn:'Георгий',ln:'Трефилов',sources:'Поиск 24.12.2026 (Башкирия): ничего подходящего. На pamyat-naroda.ru 89 записей «Трефилов Георгий», почти все из Пермского края, Удмуртии и Урала, из Башкирии на первых страницах нет. Нужны отчество, год и место рождения.',notes:'Имя взято из отчества сына.'}}};
+  for(const[k,v]of Object.entries(BRIEF))if(D0.people[k])D0.people[k].brief=v;
+  return D0;
+}
+
+/* ---------- хранение ---------- */
+let D;
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-34',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function load(){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('s').objectStore('s').get('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})}catch{}}
+async function save(){try{const db=await idb();const t=db.transaction('s','readwrite');t.objectStore('s').put(D,'d');t.onerror=t.onabort=fail}catch{fail()}}
+const fail=()=>alert('Браузер не смог сохранить изменения. Сохраните копию через меню «Семейное древо».');
+
+/* ---------- родство ---------- */
+const P=id=>D.people[id];
+const full=p=>[p.fn,p.pn,p.ln].filter(Boolean).join(' ')||'Без имени';
+const short=p=>[p.fn,p.ln].filter(Boolean).join(' ')||'Без имени';
+const years=p=>p.born&&p.died?`${p.born} – ${p.died}`:p.born?`род. ${p.born}`:p.died?`ум. ${p.died}`:'';
+const ini=p=>((p.fn||'?')[0]+(p.ln||'')[0]||'?').replace('undefined','');
+const kids=id=>Object.values(D.people).filter(p=>p.father===id||p.mother===id);
+function ancestors(start){const out=new Map([[start,{gen:0,paths:1}]]);let cur=[start];
+  for(let g=1;cur.length&&g<30;g++){const nx=[];for(const id of cur){const p=P(id);for(const q of [p.father,p.mother])if(q&&P(q)){const o=out.get(q);if(o)o.paths++;else{out.set(q,{gen:g,paths:1});nx.push(q)}}}cur=nx}return out}
+function relation(id){
+  if(id===D.root)return 'это вы';
+  const a=ancestors(D.root).get(id),f=P(id).sex==='f';
+  if(a){const g=a.gen;if(g===1)return f?'мать':'отец';const base=f?'бабушка':'дедушка';return g>5?`${base} (${g-2}×пра)`:'пра'.repeat(g-2)+base}
+  const r=P(D.root);
+  if(kids(D.root).some(k=>k.id===id))return f?'дочь':'сын';
+  const p=P(id);if((r.father&&p.father===r.father)||(r.mother&&p.mother===r.mother))return f?'сестра':'брат';
+  const ra=ancestors(D.root);let best=null;
+  for(const[x,v]of ancestors(id)){const g=x===D.root?0:ra.get(x)?.gen;if(g==null)continue;if(!best||v.gen+g<best.d+best.g)best={d:v.gen,g}}
+  if(best){const{d,g}=best,F=(m,w)=>f?w:m;
+    if(g===0&&d===2)return F('внук','внучка');
+    if(d===2&&g===1)return F('племянник','племянница');
+    if(d===1&&g===2)return F('дядя','тётя');
+    if(d===1&&g>=3)return F('двоюродный ','двоюродная ')+'пра'.repeat(g-3)+F('дедушка','бабушка');
+    if(d===2&&g===2)return F('двоюродный брат','двоюродная сестра');
+    if(d===2&&g===3)return F('двоюродный дядя','двоюродная тётя');
+    if(d===3&&g===3)return F('троюродный брат','троюродная сестра');}
+  return 'родственник';
+}
+
+/* ---------- веерная диаграмма ---------- */
+const cv=$('#fan'),cx=cv.getContext('2d');
+let cam={x:0,y:0,k:1},fitK=1,cells=[],hover=null,maxGen=8;
+const R0=90,ringW=g=>g<=2?92:g===3?135:g<=5?112:96, COL=[[141,116,82],[88,152,82],[76,122,150],[166,92,88]];
+function layout(){
+  cells=[];const span=+$('#shape').value*Math.PI/180,start=-Math.PI/2-span/2;
+  const rad=[0,R0];for(let g=1;g<30;g++)rad[g+1]=rad[g]+ringW(g);
+  (function go(id,g,i,seen){
+    if(g>0){const n=2**g,a=start+span*i/n;cells.push({id,g,i,a0:a,a1:a+span/n,r0:rad[g],r1:rad[g+1],
+      q:g===1?(i?2:0):Math.floor(i/2**(g-2))})}
+    if(g>=maxGen)return;const p=P(id);if(!p)return;seen.add(id);
+    if(p.father&&P(p.father)&&!seen.has(p.father))go(p.father,g+1,i*2,seen);
+    if(p.mother&&P(p.mother)&&!seen.has(p.mother))go(p.mother,g+1,i*2+1,seen);
+    seen.delete(id);
+  })(D.root,0,0,new Set());
+}
+function fit(){
+  const w=cv.clientWidth,h=cv.clientHeight,R=Math.max(R0+100,...cells.map(c=>c.r1));
+  const sp=+$('#shape').value,top=R,bot=sp===360?R:Math.max(110,R*Math.sin(Math.max(0,(sp-180)/2)*Math.PI/180));
+  const side=sp===360?R:R;
+  fitK=Math.min((w-40)/(2*side),(h-180)/(top+bot),1.3);
+  cam={k:fitK,x:w/2,y:90+(h-180-(top+bot)*fitK)/2+top*fitK};draw();
+}
+function draw(){
+  const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  if(cv.width!==w*d||cv.height!==h*d){cv.width=w*d;cv.height=h*d}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+  cx.translate(cam.x,cam.y);cx.scale(cam.k,cam.k);
+  cx.textAlign='center';cx.textBaseline='middle';
+  for(const c of cells){
+    const p=P(c.id),[r,g,b]=COL[c.q];
+    cx.beginPath();cx.arc(0,0,c.r1,c.a0,c.a1);cx.arc(0,0,c.r0,c.a1,c.a0,true);cx.closePath();
+    cx.fillStyle=`rgba(${r},${g},${b},${c===hover?.65:Math.max(.14,.42-c.g*.035)})`;cx.fill();
+    cx.lineWidth=1.2/cam.k;cx.strokeStyle='#f7f7f2';cx.stroke();
+    const mid=(c.a0+c.a1)/2,rm=(c.r0+c.r1)/2,arc=(c.a1-c.a0)*rm;
+    const along=c.g<=2, room=along?c.r1-c.r0:arc, len=along?arc:c.r1-c.r0;
+    const size=Math.min(c.g<3?19:14,room*.36);
+    if(size*cam.k<4.5)continue;
+    cx.save();cx.rotate(mid);cx.translate(rm,0);
+    if(along)cx.rotate(Math.cos(mid)*0+Math.PI/2);else if(Math.cos(mid)<0)cx.rotate(Math.PI);
+    cx.fillStyle='#23241f';cx.font=`${size}px "Source Serif 4",Georgia,serif`;
+    const L=[[c.g<=2?p.fn||'?':short(p),size,'#23241f',`${size}px "Source Serif 4",Georgia,serif`]];
+    if(years(p))L.push([years(p),size*.72,'#63645c',`${size*.72}px Inter,sans-serif`]);
+    if(p.brief&&size*.66*cam.k>=5.5)L.push([p.brief,size*.66,'#4f5049',`italic ${size*.66}px Inter,sans-serif`]);
+    const H=()=>L.reduce((a,l)=>a+l[1]*1.3,0);
+    while(L.length>1&&H()>room*.85)L.pop();
+    let ty=-H()/2;
+    for(const[tx,h,col,f]of L){ty+=h*.65;cx.fillStyle=col;cx.font=f;cx.fillText(tx,0,ty,len*.9);ty+=h*.65}
+    cx.restore();
+  }
+  const me=P(D.root);
+  cx.beginPath();cx.arc(0,0,R0-6,0,7);cx.fillStyle='#fff';cx.fill();
+  cx.beginPath();cx.arc(0,-16,30,0,7);cx.fillStyle='#e6e8da';cx.fill();
+  if(me.photo){const im=img(me.photo);if(im.complete&&im.width){cx.save();cx.clip();const s=Math.max(60/im.width,60/im.height);cx.drawImage(im,-im.width*s/2,-16-im.height*s/2,im.width*s,im.height*s);cx.restore()}}
+  else{cx.fillStyle='#23241f';cx.font='italic 22px "Source Serif 4",Georgia';cx.fillText(ini(me),0,-16)}
+  cx.fillStyle='#23241f';cx.font='14px "Source Serif 4",Georgia';cx.fillText(short(me),0,30,150);
+  cx.fillStyle='#7b7c73';cx.font='11px Inter';cx.fillText(years(me),0,47);if(me.brief){cx.font='italic 10px Inter';cx.fillText(me.brief,0,61,140)}
+  $('#zfit').textContent=Math.round(cam.k/fitK*100)+'%';
+}
+const imgs={};const img=src=>imgs[src]||(imgs[src]=Object.assign(new Image(),{onload:draw,src}));
+function hit(mx,my){const x=(mx-cam.x)/cam.k,y=(my-cam.y)/cam.k,r=Math.hypot(x,y);if(r<R0-6)return{id:D.root,me:1};
+  let a=Math.atan2(y,x);return cells.find(c=>{let t=a;while(t<c.a0)t+=2*Math.PI;return r>=c.r0&&r<c.r1&&t<c.a1})}
+function zoom(f,x=cv.clientWidth/2,y=cv.clientHeight/2){const k=Math.min(Math.max(cam.k*f,fitK*.4),fitK*40);f=k/cam.k;cam={k,x:x-(x-cam.x)*f,y:y-(y-cam.y)*f};draw()}
+const ptr=new Map();let moved=0;
+cv.onpointerdown=e=>{ptr.set(e.pointerId,e);if(ptr.size===1)moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{
+  const o=ptr.get(e.pointerId);
+  if(o){
+    if(ptr.size===2){const other=[...ptr.values()].find(p=>p.pointerId!==e.pointerId),d0=Math.hypot(o.clientX-other.clientX,o.clientY-other.clientY),d1=Math.hypot(e.clientX-other.clientX,e.clientY-other.clientY);moved=99;if(d0)zoom(d1/d0,(e.clientX+other.clientX)/2,(e.clientY+other.clientY)/2)}
+    else{cam.x+=e.clientX-o.clientX;cam.y+=e.clientY-o.clientY;moved+=Math.abs(e.clientX-o.clientX)+Math.abs(e.clientY-o.clientY);draw()}
+    ptr.set(e.pointerId,e);$('#tip').style.display='none';return}
+  const c=hit(e.clientX,e.clientY),t=$('#tip');
+  if(c!==hover){hover=c&&!c.me?c:null;draw()}
+  if(c&&!c.me){const q=P(c.id),sub=[years(q),relation(q.id)].filter(Boolean).join(' · ');t.innerHTML=`<b>${esc(full(q))}</b>${sub?'<br>'+esc(sub):''}${q.brief?'<br><i>'+esc(q.brief)+'</i>':''}`;t.style.cssText=`display:block;left:${Math.min(e.clientX+14,innerWidth-280)}px;top:${e.clientY+16}px`}else t.style.display='none';
+};
+cv.onpointerup=e=>{ptr.delete(e.pointerId);if(moved<6&&!ptr.size){const c=hit(e.clientX,e.clientY);if(c)openPerson(c.id);else closePanel()}};
+cv.onpointercancel=e=>ptr.delete(e.pointerId);
+cv.onpointerleave=()=>{$('#tip').style.display='none';hover=null;draw()};
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)};
+
+/* ---------- карточка человека ---------- */
+let cur=null,tab='story';
+const ava=(p,cls='')=>`<div class="ava ${cls}" ${p.photo?`style="background-image:url('${esc(p.photo)}')"`:''}>${p.photo?'':esc(ini(p))}</div>`;
+const prow=(p,sub)=>`<button class="person" data-p="${p.id}">${ava(p,'s')}<span><b>${esc(full(p))}</b><br><span class="mut">${esc(sub||years(p))}</span></span></button>`;
+function events(p){const e=[];if(p.born)e.push({y:p.born,t:p.sex==='f'?'Родилась':'Родился',d:p.place});
+  for(const k of kids(p.id))if(k.born)e.push({y:k.born,t:(k.sex==='f'?'Родилась дочь ':'Родился сын ')+(k.fn||''),d:k.place});
+  e.push(...p.events);if(p.died)e.push({y:p.died,t:p.sex==='f'?'Умерла':'Умер',d:''});return e.sort((a,b)=>a.y-b.y)}
+function openPerson(id){if(cur!==id)tab='story';cur=id;renderPanel();$('#panel').classList.add('on')}
+function closePanel(){$('#panel').classList.remove('on');cur=null}
+function renderPanel(){
+  const p=P(cur);if(!p)return closePanel();
+  const arts=D.arts.filter(a=>a.who===p.id);let body='';
+  if(tab==='story'){
+    const n=ancestors(D.root).get(p.id)?.paths;
+    body=(n>1?`<p class="btn">Линий родства с вами: ${n}</p>`:'')+`<p>${esc(p.story)||'<span class="mut">Рассказ пока не написан. Нажмите «Изменить».</span>'}</p>
+    <h3>Документы и фото <button class="btn" data-a="upload">＋</button></h3><div class="strip">${arts.map(a=>`<img class="thumb" data-art="${a.id}" src="${esc(a.img)}" alt="${esc(a.title)}">`).join('')||'<span class="mut">Пока пусто</span>'}</div>
+    <h3>События жизни <button class="btn" data-a="event">＋</button></h3>${events(p).map(e=>`<div class="ev"><span class="mut">${esc(e.y)}${e.d?' · '+esc(e.d):''}</span><b>${esc(e.t)}</b></div>`).join('')}`;
+  } else if(tab==='family'){
+    const sec=(t,l)=>l.length?`<h3>${t}</h3>${l.map(x=>prow(x)).join('')}`:'';
+    const sib=Object.values(D.people).filter(x=>x.id!==p.id&&((p.father&&x.father===p.father)||(p.mother&&x.mother===p.mother)));
+    const sp=[...new Set(kids(p.id).map(k=>k.father===p.id?k.mother:k.father))].map(P).filter(Boolean);
+    body=sec('Родители',[P(p.father),P(p.mother)].filter(Boolean))+sec('Супруги',sp)+sec('Братья и сёстры',sib)+sec('Дети',kids(p.id))+
+    `<div class="row" style="margin-top:18px">${p.father?'':'<button class="btn" data-a="father">＋ Отец</button>'}${p.mother?'':'<button class="btn" data-a="mother">＋ Мать</button>'}<button class="btn" data-a="child">＋ Ребёнок</button><button class="btn" data-a="sibling">＋ Брат / сестра</button></div>`;
+  } else {
+    const k=tab==='sources'?'sources':'notes';
+    body=`<textarea data-f="${k}" rows="12" style="width:100%;border:1px solid #ddddd3;border-radius:14px;padding:12px;background:#fff" placeholder="${k==='sources'?'Архивы, фонды, ссылки, кто рассказал…':'Вопросы и догадки, что проверить…'}">${esc(p[k])}</textarea>`;
+  }
+  $('#panel').innerHTML=`<button class="x" data-a="close">✕</button><div class="head"><div data-a="photo" title="Загрузить фото">${ava(p)}</div><div><h2>${esc(full(p))}</h2><div class="mut">${esc([relation(p.id),years(p)].filter(Boolean).join(' · '))}</div>${p.brief?`<div class="mut" style="font-style:italic;margin-top:2px">${esc(p.brief)}</div>`:''}</div></div>
+  <div class="row"><button class="btn dark" data-a="show">Показать в древе</button><button class="btn" data-a="edit">✎ Изменить</button></div>
+  <div class="seg">${[['story','Рассказ'],['family','Семья'],['sources','Источники'],['notes','Заметки']].map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>${body}`;
+}
+$('#panel').onclick=e=>{
+  const t=e.target.closest('[data-t],[data-p],[data-a],[data-art]');if(!t)return;
+  const d=t.dataset,p=P(cur);
+  if(d.t){tab=d.t;renderPanel()}
+  else if(d.p)openPerson(d.p);
+  else if(d.art)openArt(d.art,D.arts.filter(a=>a.who===cur));
+  else if(d.a==='close')closePanel();
+  else if(d.a==='show'){if(view==='scheme'){closePanel();focusScheme(p.id)}else{D.root=p.id;closePanel();setView('tree');layout();fit();save()}}
+  else if(d.a==='edit')editPerson(p.id);
+  else if(d.a==='photo')pickImage(u=>{p.photo=u;refresh()});
+  else if(d.a==='upload')addArt(p.id);
+  else if(d.a==='event')form('Новое событие',[['y','Год','','number'],['t','Что произошло'],['d','Где']],v=>{if(v.y&&v.t){p.events.push({y:+v.y,t:v.t,d:v.d});refresh()}});
+  else editPerson(null,{as:d.a,of:p.id});
+};
+$('#panel').onchange=e=>{const f=e.target.dataset.f;if(f){P(cur)[f]=e.target.value;save()}};
+
+/* ---------- формы ---------- */
+function form(title,fields,done,extra=''){
+  const d=$('#dlg');
+  d.innerHTML=`<form method="dialog"><h2 style="margin-bottom:16px">${title}</h2><div class="two">${fields.map(([k,n,v='',type='text'])=>{
+    const wide=type==='area';
+    return `<label ${wide?'style="grid-column:1/-1"':''}>${n}${type==='area'?`<textarea name="${k}" rows="4">${esc(v)}</textarea>`:type==='sex'?`<select name="${k}"><option value="m">Мужской</option><option value="f" ${v==='f'?'selected':''}>Женский</option></select>`:`<input name="${k}" type="${type}" value="${esc(v)}" ${k==='place'?'list="cities"':''}>`}</label>`}).join('')}</div>
+    <datalist id="cities">${Object.keys(CITIES).map(c=>`<option value="${c}">`).join('')}</datalist>
+    <div class="row" style="margin-top:8px"><button class="btn dark" value="ok">Сохранить</button><button class="btn" value="no" formnovalidate>Отмена</button>${extra}</div></form>`;
+  d.returnValue='';
+  d.onclose=()=>{if(d.returnValue==='ok')done(Object.fromEntries(new FormData(d.querySelector('form'))));else if(d.returnValue==='del')done(null)};
+  d.showModal();
+}
+function editPerson(id,link){
+  const old=id&&P(id),base=link&&P(link.of);
+  const p=old||{fn:'',pn:'',ln:base&&link.as!=='mother'?base.ln:'',sex:link?.as==='mother'?'f':'m',born:'',died:'',place:'',story:''};
+  const ll=CITIES[p.place]||D.geo?.[p.place];
+  form(old?'Изменить':'Новый человек',[['ln','Фамилия',p.ln],['fn','Имя',p.fn],['pn','Отчество',p.pn],['sex','Пол',p.sex,'sex'],['born','Год рождения',p.born,'number'],['died','Год смерти',p.died,'number'],['place','Место рождения',p.place],['ll','Координаты (если города нет в списке)',ll?ll.join(', '):''],['brief','Коротко на древе (до 35 знаков)',p.brief||''],['story','Рассказ',p.story,'area']],v=>{
+    if(!v){ if(!confirm(`Удалить «${full(old)}» из древа? Это действие не отменить.`))return;
+      for(const x of Object.values(D.people)){if(x.father===id)x.father='';if(x.mother===id)x.mother=''}
+      delete D.people[id];D.arts=D.arts.filter(a=>a.who!==id);closePanel();return refresh()}
+    const c=v.ll.split(/[,; ]+/).filter(Boolean).map(Number);delete v.ll;
+    v.born=v.born?+v.born:'';v.died=v.died?+v.died:'';v.place=v.place.trim();
+    if(v.place&&c.length===2&&c.every(isFinite)){D.geo=D.geo||{};D.geo[v.place]=c}
+    if(old)Object.assign(old,v);
+    else{
+      const n={id:uid(),father:'',mother:'',notes:'',sources:'',photo:'',events:[],...v};D.people[n.id]=n;
+      if(link){const b=P(link.of);
+        if(link.as==='father'||link.as==='mother')b[link.as]=n.id;
+        else if(link.as==='child')n[b.sex==='f'?'mother':'father']=b.id;
+        else{ if(!b.father&&!b.mother){const f={id:uid(),sex:'m',fn:'',pn:'',ln:b.ln,born:'',died:'',place:'',story:'',notes:'',sources:'',photo:'',events:[],father:'',mother:''};D.people[f.id]=f;b.father=f.id} n.father=b.father;n.mother=b.mother}
+      }
+      cur=n.id;tab='family';$('#panel').classList.add('on');
+    }
+    refresh();
+  },old&&id!==D.root?'<button class="btn" value="del" formnovalidate style="color:#a33">Удалить</button>':'');
+}
+function pickImage(done){const f=$('#file');f.accept='image/*';f.value='';f.onchange=()=>{const file=f.files[0];if(!file)return;const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const s=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);done(c.toDataURL('image/jpeg',.85))};
+  im.onerror=()=>alert('Не удалось открыть изображение. Подойдут JPG и PNG.');im.src=url};f.click()}
+function addArt(who){pickImage(u=>form('Документ или фото',[['title','Название','Фотография'],['year','Год','','number'],['text','Расшифровка и комментарии','','area']],v=>{D.arts.push({id:uid(),who,title:v.title,year:v.year?+v.year:'',text:v.text,img:u});refresh()}))}
+
+/* ---------- просмотр документа ---------- */
+let vl=[],vi=0,vz=1;
+function openArt(id,list=D.arts){vl=list;vi=list.findIndex(a=>a.id===id);vz=1;renderArt();$('#viewer').classList.add('on')}
+function renderArt(){const a=vl[vi];if(!a)return $('#viewer').classList.remove('on');const p=P(a.who);
+  $('#viewer').innerHTML=`<div class="stage"><figure style="text-align:center"><img src="${esc(a.img)}" style="transform:scale(${vz})" alt=""><figcaption style="font:italic 18px var(--serif);margin-top:12px">${esc(a.title)}</figcaption><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-a="prev" style="flex:0">‹</button><button class="btn" data-a="minus" style="flex:0">−</button><button class="btn" data-a="plus" style="flex:0">＋</button><button class="btn" data-a="next" style="flex:0">›</button></div><div class="mut" style="margin-top:8px">${vi+1} / ${vl.length}</div></figure></div>
+  <aside><div class="mut">${esc(a.year)}</div><h2 style="margin:6px 0 14px">${esc(a.title)}</h2>${esc(a.text)}<div style="margin-top:20px">${p?`<button class="btn" data-a="who">${esc(full(p))} →</button> `:''}<button class="btn" data-a="del">Удалить</button> <button class="btn" data-a="close">Закрыть</button></div></aside>`}
+$('#viewer').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const n=vl.length;
+  if(a==='prev')vi=(vi+n-1)%n;else if(a==='next')vi=(vi+1)%n;else if(a==='plus')vz=Math.min(4,vz*1.25);else if(a==='minus')vz=Math.max(.5,vz/1.25);
+  else if(a==='del'){if(!confirm('Удалить этот документ? Это действие не отменить.'))return;const x=vl[vi];D.arts=D.arts.filter(y=>y!==x);$('#viewer').classList.remove('on');return refresh()}
+  else{$('#viewer').classList.remove('on');if(a==='who')openPerson(vl[vi].who);return}
+  renderArt()};
+
+/* ---------- архив, хроника, история ---------- */
+function renderArch(){$('#v-arch').innerHTML=D.arts.length?`<div class="gal">${[...D.arts].sort((a,b)=>a.year-b.year).map(a=>`<figure data-art="${a.id}"><img src="${esc(a.img)}" loading="lazy" alt=""><figcaption>${esc(a.title)} · ${esc(a.year)}<br>${esc(P(a.who)?short(P(a.who)):'')}</figcaption></figure>`).join('')}</div>`:'<p class="mut" style="text-align:center">Архив пуст. Откройте карточку человека и добавьте фото или скан.</p>'}
+function renderTime(){
+  const list=Object.values(D.people).flatMap(p=>events(p).filter(e=>!/^Родил(ся сын|ась дочь)/.test(e.t)).map(e=>({...e,p}))).sort((a,b)=>a.y-b.y);
+  $('#v-time').innerHTML=`<div class="tl">${list.map(e=>`<article data-p="${e.p.id}"><time>${esc(e.y)}</time><div>${/^Родил(ся|ась)$/.test(e.t)?D.arts.filter(a=>a.who===e.p.id).slice(0,3).map(a=>`<img class="thumb" data-art="${a.id}" src="${esc(a.img)}" alt="">`).join(''):''}<h2>${esc(e.t)}: ${esc(short(e.p))}</h2><div class="mut">${esc([relation(e.p.id),e.d].filter(Boolean).join(' · '))}</div></div></article>`).join('')||'<p class="mut">Укажите годы рождения — и здесь появится хроника.</p>'}</div>`}
+function familyName(p){const n=p.sex==='f'?p.ln.replace(/(ов|ев|ёв|ин)а$/,'$1'):p.ln;return /(ов|ев|ёв|ин)$/.test(n)?'Семья '+n+'ых':'Семья: '+(n||short(p))}
+function storyHtml(){
+  const by={};for(const[id,a]of ancestors(D.root))(by[a.gen]=by[a.gen]||[]).push(P(id));
+  const names=['Вы','Родители','Дедушки и бабушки','Прадедушки и прабабушки','Прапрадеды'];
+  const gens=Object.keys(by).map(Number).sort((a,b)=>b-a);
+  return `<div class="story"><h1>${esc(familyName(P(D.root)))}</h1>${gens.map((g,i)=>{
+    const l=by[g],ys=l.map(p=>p.born).filter(Boolean),places=[...new Set(l.map(p=>p.place).filter(Boolean))];
+    return `<div class="ch">Глава ${i+1}${ys.length?' · '+Math.min(...ys):''}</div><h2>${names[g]||`Предки, ${g}-е колено`}</h2>
+    <p>Известных людей в этом поколении: ${l.length}.${places.length?` Места рождения: ${esc(places.slice(0,6).join(', '))}${places.length>6?' и другие':''}.`:''}</p>
+    ${l.filter(p=>p.story).slice(0,4).map(p=>`<p><a data-p="${p.id}">${esc(full(p))}</a>. ${esc(p.story)}</p>`).join('')}`}).join('')}</div>`}
+function renderStory(){$('#v-story').innerHTML=storyHtml()+'<p style="text-align:center;margin-top:40px"><button class="btn" data-a="print">Скачать (HTML)</button></p>'}
+for(const s of ['#v-arch','#v-time','#v-story'])$(s).onclick=e=>{const t=e.target.closest('[data-art],[data-p],[data-a]');if(!t)return;
+  if(t.dataset.art)openArt(t.dataset.art,[...D.arts].sort((a,b)=>a.year-b.year));else if(t.dataset.p)openPerson(t.dataset.p);
+  else download('family-story.html',`<!DOCTYPE html><meta charset="utf-8"><title>Родословная Даниловых</title><body style="max-width:620px;margin:40px auto;font:17px/1.7 Georgia">${storyHtml()}`,'text/html')};
+
+/* ---------- карта ---------- */
+let map,layer;
+function renderPlaces(){
+  if(!window.L){$('#map').innerHTML='<p style="padding:120px;text-align:center">Для карты нужен интернет.</p>';return}
+  const first=!map;
+  if(first){map=L.map('map',{zoomControl:false});L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:16}).addTo(map);map.attributionControl.setPosition('topright');layer=L.layerGroup().addTo(map);map.on('zoomend',labels)}
+  map.invalidateSize();layer.clearLayers();
+  const by={};for(const p of Object.values(D.people))if(p.place)(by[p.place]=by[p.place]||[]).push(p);
+  const pts=[];
+  for(const[n,l]of Object.entries(by)){const ll=D.geo?.[n]||CITIES[n];if(!ll)continue;pts.push(ll);
+    const s=Math.min(52,26+Math.sqrt(l.length)*5);
+    L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="mk" style="width:${s}px;height:${s}px">${l.length}</div>`,iconSize:[s,s]})}).addTo(layer)
+    .bindTooltip(esc(n),{direction:'bottom',offset:[0,s/2],className:'city'})
+    .on('click',()=>{cur=null;$('#panel').innerHTML=`<button class="x" data-a="close">✕</button><h2 style="margin:30px 0 4px">${esc(n)}</h2><p class="mut" style="margin-bottom:12px">Людей: ${l.length}</p>${l.sort((a,b)=>a.born-b.born).map(p=>prow(p,[years(p),relation(p.id)].filter(Boolean).join(' · '))).join('')}`;$('#panel').classList.add('on')})}
+  if(first){if(pts.length)map.fitBounds(pts,{padding:[70,70]});else map.setView([56,44],4)}
+  labels();
+}
+function labels(){const taken=[],l=layer.getLayers().sort((a,b)=>b.options.icon.options.iconSize[0]-a.options.icon.options.iconSize[0]);
+  for(const m of l){const t=m.getTooltip(),q=map.latLngToContainerPoint(m.getLatLng()),free=!taken.some(o=>Math.abs(o.x-q.x)<85&&Math.abs(o.y-q.y)<44);
+    if(free)taken.push(q);if(t.options.permanent!==free){const text=t.getContent(),opt={...t.options,permanent:free};m.unbindTooltip().bindTooltip(text,opt)}}}
+
+/* ---------- схема (классическое древо) ---------- */
+const SW=200,SH=118,SG=26,VG=78,SLOT=SW+SG,ROW=SH+VG;
+let sc={k:1,x:0,y:0},schFit=false,schB=null;
+function schemeLayout(){
+  const anc=ancestors(D.root),pos={},done=new Set();
+  const sibs=id=>{const p=P(id);return Object.values(D.people).filter(x=>x.id!==id&&!anc.has(x.id)&&((p.father&&x.father===p.father)||(p.mother&&x.mother===p.mother)))};
+  const dWm={},dW=id=>dWm[id]??=Math.max(SLOT,kids(id).filter(c=>!anc.has(c.id)).reduce((a,c)=>a+dW(c.id),0));
+  const bWm={},bw=id=>{if(bWm[id])return bWm[id];const p=P(id);bWm[id]=SLOT;
+    const up=[p.father,p.mother].filter(q=>q&&P(q)).reduce((a,q)=>a+bw(q),0),row=SLOT+sibs(id).reduce((a,x)=>a+dW(x.id),0);
+    return bWm[id]=Math.max(SLOT,up,row)};
+  const placeDesc=(id,left,g)=>{if(done.has(id))return;done.add(id);const w=dW(id),k=kids(id).filter(c=>!anc.has(c.id));pos[id]={x:left+w/2,g};
+    let l=left+(w-k.reduce((a,c)=>a+dW(c.id),0))/2;for(const c of k){placeDesc(c.id,l,g-1);l+=dW(c.id)}};
+  const placeAnc=(id,left,g,side)=>{if(done.has(id))return;done.add(id);
+    const p=P(id),w=bw(id),F=p.father&&P(p.father)&&!done.has(p.father)?p.father:'',M=p.mother&&P(p.mother)&&!done.has(p.mother)?p.mother:'';
+    const up=(F?bw(F):0)+(M?bw(M):0);let pl=left+(w-up)/2;
+    if(F){placeAnc(F,pl,g+1,'L');pl+=bw(F)}
+    if(M)placeAnc(M,pl,g+1,'R');
+    const S=sibs(id).filter(x=>!done.has(x.id)),R=SLOT+S.reduce((a,x)=>a+dW(x.id),0);
+    const cx=F&&M?(pos[F].x+pos[M].x)/2:F?pos[F].x:M?pos[M].x:left+w/2;
+    let x0=side==='L'?cx+SLOT/2-R:cx-SLOT/2;x0=Math.min(Math.max(x0,left),left+w-R);
+    const order=side==='L'?[...S.map(x=>x.id),id]:[id,...S.map(x=>x.id)];
+    for(const o of order){if(o===id){pos[id]={x:x0+SLOT/2,g};x0+=SLOT}else{placeDesc(o,x0,g);x0+=dW(o)}}};
+  placeAnc(D.root,0,0,'R');
+  let l=0;for(const k of kids(D.root)){placeDesc(k.id,l,-1);l+=dW(k.id)}
+  const rest=Object.keys(D.people).filter(id=>!pos[id]);
+  const minG0=Math.min(0,...Object.values(pos).map(v=>v.g));rest.forEach((id,i)=>pos[id]={x:SLOT/2+i*SLOT,g:minG0-1});
+  const rows={};for(const[id,v]of Object.entries(pos))(rows[v.g]=rows[v.g]||[]).push(id);
+  for(const r of Object.values(rows)){r.sort((a,b)=>pos[a].x-pos[b].x);for(let i=1;i<r.length;i++){const d=pos[r[i-1]].x+SLOT-pos[r[i]].x;if(d>0)pos[r[i]].x+=d}}
+  const gs=Object.values(pos).map(v=>v.g),maxG=Math.max(...gs),minG=Math.min(...gs);
+  const y=g=>(maxG-g)*ROW,xs=Object.values(pos).map(v=>v.x);
+  return {pos,anc,maxG,minG,y,minX:Math.min(...xs)-SW/2,maxX:Math.max(...xs)+SW/2,rest}}
+function renderScheme(){
+  const L=schemeLayout(),{pos,anc,y}=L,cx=id=>pos[id].x,lines=[];
+  const fam={};for(const id of Object.keys(pos)){const p=P(id),f=p.father&&pos[p.father]?p.father:'',m=p.mother&&pos[p.mother]?p.mother:'';if(f||m)(fam[f+'|'+m]=fam[f+'|'+m]||[]).push(id)}
+  for(const[key,ch]of Object.entries(fam)){const[f,m]=key.split('|');let dx,dy;
+    if(f&&m){const a=pos[f].x<pos[m].x?f:m,b=a===f?m:f,yy=y(pos[f].g)+SH/2;lines.push(`M${cx(a)+SW/2} ${yy}H${cx(b)-SW/2}`);dx=(cx(a)+cx(b))/2;dy=yy}
+    else{const q=f||m;dx=cx(q);dy=y(pos[q].g)+SH}
+    const top=Math.min(...ch.map(c=>y(pos[c].g))),bar=top-VG/2,xs=ch.map(cx);
+    lines.push(`M${dx} ${dy}V${bar}`);const lo=Math.min(dx,...xs),hi=Math.max(dx,...xs);if(hi>lo)lines.push(`M${lo} ${bar}H${hi}`);
+    for(const c of ch)lines.push(`M${cx(c)} ${bar}V${y(pos[c].g)}`)}
+  const names={0:'Вы',1:'Родители',2:'Дедушки и бабушки',3:'Прадеды',4:'Прапрадеды'};
+  const gl=[];for(let g=Math.max(L.minG,0);g<=L.maxG;g++){const n=[...anc.values()].filter(a=>a.gen===g).length;gl.push(`<div class="sc-g" style="left:${L.minX-200}px;top:${y(g)+SH/2-18}px">${names[g]||`${g}-е колено`}<small>${g?'известно: '+n:''}</small></div>`)}
+  const card=id=>{const p=P(id),n=D.arts.filter(a=>a.who===id).length,r=relation(id);
+    return `<div class="sc ${p.sex==='f'?'f':''} ${id===D.root?'me':''} ${anc.has(id)?'':'side'}" data-p="${id}" style="left:${cx(id)-SW/2}px;top:${y(pos[id].g)}px" title="${esc(full(p))}">
+      <div class="sc-r">${esc(r)}</div><div class="sc-n"><div class="sc-a" ${p.photo?`style="background-image:url('${esc(p.photo)}')"`:''}>${p.photo?'':esc(ini(p))}</div><div><b>${esc([p.fn,p.pn].filter(Boolean).join(' ')||'Имя неизвестно')}</b><span>${esc(p.ln)}</span></div></div>
+      <div class="sc-y">${esc(years(p)||'годы неизвестны')}</div><div class="sc-b">${esc(p.brief||p.place||'')}</div>${n?`<span class="sc-d" title="Документы и фото">📎 ${n}</span>`:''}</div>`};
+  const W=L.maxX-L.minX+260,H=y(L.minG)+SH;
+  $('#sch').innerHTML=`<svg width="${W}" height="${H}"><path d="${lines.join('')}" fill="none" stroke="#a9aa9e" stroke-width="1.6" stroke-linejoin="round"/></svg>${gl.join('')}${Object.keys(pos).map(card).join('')}`;
+  schB={x0:L.minX-210,x1:L.maxX+20,y0:-20,y1:H+20,pos,y};
+  if(!schFit){fitScheme();schFit=true}else applySch()}
+function applySch(){$('#sch').style.transform=`translate(${sc.x}px,${sc.y}px) scale(${sc.k})`;if(view==='scheme')$('#zfit').textContent=Math.round(sc.k*100)+'%'}
+function fitScheme(){const v=$('#v-scheme'),w=v.clientWidth||innerWidth,h=v.clientHeight||innerHeight,b=schB;if(!b)return;
+  const k=Math.min((w-60)/(b.x1-b.x0),(h-170)/(b.y1-b.y0),1);sc={k,x:(w-(b.x1-b.x0)*k)/2-b.x0*k,y:80+(h-170-(b.y1-b.y0)*k)/2-b.y0*k};applySch()}
+function zoomSch(f,x=innerWidth/2,y=innerHeight/2){const k=Math.min(Math.max(sc.k*f,.15),3);f=k/sc.k;sc={k,x:x-(x-sc.x)*f,y:y-(y-sc.y)*f};applySch()}
+function focusScheme(id){if(!schB?.pos[id])return;const k=Math.max(sc.k,.8),px=schB.pos[id].x,py=schB.y(schB.pos[id].g)+SH/2;
+  sc={k,x:innerWidth/2-px*k,y:innerHeight/2-py*k};applySch();const el=$(`#sch .sc[data-p="${id}"]`);if(el){el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),1800)}}
+{const v=$('#v-scheme'),pt=new Map();let mv=0;
+  v.onpointerdown=e=>{pt.set(e.pointerId,e);if(pt.size===1)mv=0;v.setPointerCapture(e.pointerId);v.classList.add('drag')};
+  v.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;
+    if(pt.size===2){const q=[...pt.values()].find(p=>p.pointerId!==e.pointerId),d0=Math.hypot(o.clientX-q.clientX,o.clientY-q.clientY),d1=Math.hypot(e.clientX-q.clientX,e.clientY-q.clientY);mv=99;if(d0)zoomSch(d1/d0,(e.clientX+q.clientX)/2,(e.clientY+q.clientY)/2)}
+    else{sc.x+=e.clientX-o.clientX;sc.y+=e.clientY-o.clientY;mv+=Math.abs(e.clientX-o.clientX)+Math.abs(e.clientY-o.clientY);applySch()}
+    pt.set(e.pointerId,e)};
+  v.onpointerup=e=>{const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.sc');pt.delete(e.pointerId);if(!pt.size)v.classList.remove('drag');
+    if(mv<6&&!pt.size){if(t)openPerson(t.dataset.p);else closePanel()}};
+  v.onpointercancel=e=>{pt.delete(e.pointerId);v.classList.remove('drag')};
+  v.onwheel=e=>{e.preventDefault();zoomSch(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)}}
+
+/* ---------- общее ---------- */
+let view='tree';
+function setView(v){view=v;closePanel();
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  $('#treetools').style.display=v==='tree'?'':'none';$('#zoomtools').style.display=v==='tree'||v==='places'||v==='scheme'?'':'none';
+  $('#zfit').textContent='⤢';if(v==='tree')fit();render()}
+function render(){({scheme:renderScheme,tree:draw,arch:renderArch,time:renderTime,places:renderPlaces,story:renderStory})[view]()}
+function gensList(){const max=Math.max(1,...[...ancestors(D.root).values()].map(a=>a.gen));
+  $('#gens').innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}">Поколений: ${i+2}</option>`).join('');
+  maxGen=Math.min(maxGen,max);if(D.showAll!==false)maxGen=max;$('#gens').value=maxGen}
+function refresh(){save();gensList();layout();render();if(cur)renderPanel()}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function replace(data){D=data;closePanel();D.showAll=true;schFit=false;refresh();setView('scheme')}
+$('#nav').onclick=e=>{const v=e.target.dataset.v;if(v)setView(v)};
+$('#gens').onchange=e=>{maxGen=+e.target.value;D.showAll=false;layout();fit()};
+$('#shape').onchange=()=>{layout();fit()};
+$('#zin').onclick=()=>view==='places'?map?.zoomIn():view==='scheme'?zoomSch(1.25):zoom(1.3);
+$('#zout').onclick=()=>view==='places'?map?.zoomOut():view==='scheme'?zoomSch(1/1.25):zoom(1/1.3);
+$('#zfit').onclick=()=>{if(view==='tree')fit();else if(view==='scheme')fitScheme()};
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('#bbrand').onclick=e=>{e.stopPropagation();const m=$('#menu');m.style.display=m.style.display==='block'?'none':'block'};
+addEventListener('click',()=>$('#menu').style.display='none');
+$('#menu').onclick=e=>{const m=e.target.dataset.m;
+  if(m==='export')download('family-tree.json',JSON.stringify(D),'application/json');
+  if(m==='import'){const f=$('#file');f.accept='.json';f.value='';f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(!d.people?.[d.root]||!Array.isArray(d.arts))throw 0;
+      for(const[id,p]of Object.entries(d.people)){if(!/^\w+$/.test(id)||p.id!==id)throw 0;p.events=p.events||[]}
+      if(d.arts.some(a=>!/^\w+$/.test(a.id)))throw 0;
+      if(confirm('Заменить текущее древо данными из файла?'))replace(d)}catch{alert('Это не похоже на файл семейного древа.')}};f.click()}
+  if(m==='new'&&confirm('Начать пустое древо? Текущие данные будут стёрты — сначала сохраните копию, если они нужны.')){
+    replace({root:'root',arts:[],people:{root:{id:'root',sex:'m',fn:'Я',pn:'',ln:'',born:'',died:'',place:'',father:'',mother:'',story:'',notes:'',sources:'',photo:'',events:[]}}});openPerson('root');editPerson('root')}
+  if(m==='demo'&&confirm('Заменить текущее древо демонстрационным? Ваши данные будут стёрты.'))replace(demo());
+};
+$('#badd').onclick=()=>{const id=cur||D.root;openPerson(id);tab='family';renderPanel()};
+function search(){
+  const d=$('#dlg');if(d.open)return;d.onclose=null;
+  d.innerHTML='<input id="q" placeholder="Имя, фамилия, город, год…" autocomplete="off"><div id="results"></div>';d.showModal();
+  const run=()=>{const q=$('#q').value.toLowerCase().trim();$('#results').innerHTML=Object.values(D.people).filter(p=>`${full(p)} ${p.place} ${p.born}`.toLowerCase().includes(q)).slice(0,40).map(p=>prow(p)).join('')||'<p class="mut">Никого не нашли</p>'};
+  $('#q').oninput=run;run();
+}
+$('#bsearch').onclick=search;
+$('#dlg').onclick=e=>{const t=e.target.closest('[data-p]');if(t){$('#dlg').close();openPerson(t.dataset.p)}else if(e.target===$('#dlg'))$('#dlg').close()};
+addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();search()}
+  else if(e.key==='Escape'&&!$('#dlg').open){if($('#viewer').classList.contains('on'))$('#viewer').classList.remove('on');else closePanel()}
+});
+addEventListener('resize',()=>{if(view==='tree')fit();else if(view==='scheme')fitScheme()});
+(async()=>{D=await load()||mine();gensList();layout();fit();setView('scheme');document.fonts?.ready.then(()=>{if(view==='tree')draw()})})();
+</script>
+</body>
+</html>
