@@ -226,7 +226,7 @@ function mine(){
     gf1:'Тульская обл. (?) · Удельная',gm1:'урожд. Пугачёва · Верещаки',
     gf2:'служил в Германии · Уфа',gm2:'урожд. Еремина · Красноусольский',
     ggf1:'отчество и год неизвестны',ggf2:'версия: Иван Егорович, 1923 (?)',ggm2:'Верещаки · мать «афганца» Виктора',
-    ggf3:'отчество и год неизвестны',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',wife:'жена Алексея',anton:'общая мама, другой отец',sasha:'общая мама, другой отец',sofia:'дочь Алексея и Александры',natasha:'сестра папы',sergeyN:'сын тёти Наташи',ilya:'сын Вячеслава Данилова',
+    ggf3:'отчество и год неизвестны',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',wife:'жена Алексея',anton:'брат Алексея',sasha:'сестра Алексея',sofia:'дочь Алексея и Александры',natasha:'сестра папы',sergeyN:'сын тёти Наташи',ilya:'сын Вячеслава Данилова',
     vitya:'выпуск 1984 · служил в Афганистане',tolya:'брат бабушки Любы'};
   const D0={root:'root',arts:ARTS,people:{
     root:{...base,id:'root',photo:'dokumenty/aleksey-foto.jpg',fn:'Алексей',pn:'Алексеевич',born:1995,place:'Норильск',father:'father',mother:'mother',story:'Родился 4 октября 1995 года в Норильске.'},
@@ -264,7 +264,7 @@ function mine(){
 
 /* ---------- хранение ---------- */
 let D;
-const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-43',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-44',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function load(){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('s').objectStore('s').get('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})}catch{}}
 async function save(){try{const db=await idb();const t=db.transaction('s','readwrite');t.objectStore('s').put(D,'d');t.onerror=t.onabort=fail}catch{fail()}}
 const fail=()=>alert('Браузер не смог сохранить изменения. Сохраните копию через меню «Семейное древо».');
@@ -623,7 +623,7 @@ function renderScheme(){
     const top=Math.min(...ch.map(c=>y(pos[c].g))),bar=top-VG/2-(isH?16:0),xs=ch.map(cx);
     out.push(`M${dx} ${dy}V${bar}`);const lo=Math.min(dx,...xs),hi=Math.max(dx,...xs);if(hi>lo)out.push(`M${lo} ${bar}H${hi}`);
     for(const c of ch)out.push(`M${cx(c)} ${bar}V${y(pos[c].g)}`);
-    if(isH)ht.push(`<text x="${(lo+Math.min(hi,dx))/2}" y="${bar-6}" text-anchor="middle">${f?'общий папа, другая мама':'общая мама, другой отец'}</text>`)}
+}
   const names={0:'Вы',1:'Родители',2:'Дедушки и бабушки',3:'Прадеды',4:'Прапрадеды'};
   const gl=[];for(let g=Math.max(L.minG,0);g<=L.maxG;g++){const n=[...anc.values()].filter(a=>a.gen===g).length;gl.push(`<div class="sc-g" style="left:${L.minX-200}px;top:${y(g)+SH/2-18}px">${names[g]||`${g}-е колено`}<small>${g?'известно: '+n:''}</small></div>`)}
   const card=id=>{const p=P(id),n=D.arts.filter(a=>a.who===id).length,r=relation(id);
