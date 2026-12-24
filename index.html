@@ -226,7 +226,7 @@ function mine(){
     gf1:'Тульская обл. (?) · Удельная',gm1:'урожд. Пугачёва · Верещаки',
     gf2:'служил в Германии · Уфа',gm2:'урожд. Еремина · Красноусольский',
     ggf1:'отчество и год неизвестны',ggf2:'версия: Иван Егорович, 1923 (?)',ggm2:'Верещаки · мать «афганца» Виктора',
-    ggf3:'отчество и год неизвестны',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',wife:'жена Алексея',anton:'брат Алексея',sasha:'сестра Алексея',sofia:'дочь Алексея и Александры',natasha:'сестра папы',sergeyN:'сын тёти Наташи',ilya:'сын Вячеслава Данилова',
+    ggf3:'отчество и год неизвестны',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',wife:'жена Алексея',anton:'общая мама, другой отец',sasha:'общая мама, другой отец',sofia:'дочь Алексея и Александры',natasha:'сестра папы',sergeyN:'сын тёти Наташи',ilya:'сын Вячеслава Данилова',
     vitya:'выпуск 1984 · служил в Афганистане',tolya:'брат бабушки Любы'};
   const D0={root:'root',arts:ARTS,people:{
     root:{...base,id:'root',photo:'dokumenty/aleksey-foto.jpg',fn:'Алексей',pn:'Алексеевич',born:1995,place:'Норильск',father:'father',mother:'mother',story:'Родился 4 октября 1995 года в Норильске.'},
@@ -250,8 +250,8 @@ function mine(){
     ivanSt:{...base,id:'ivanSt',fn:'Иван',pn:'Владимирович',ln:'Старков',father:'starkovV',mother:'olga',story:'Сын Ольги и Владимира Старковых, двоюродный брат Алексея.',notes:'Со слов Алексея, 25.12.2026. Отчество — по отцу. Узнать год рождения.'},
     wife:{...base,id:'wife',sex:'f',fn:'Александра',pn:'Сергеевна',ln:'Борисова',story:'Жена Алексея Алексеевича Данилова, мама Софии.',notes:'Со слов Алексея, 25.12.2026. Узнать год и место рождения, родителей.'},
     sofia:{...base,id:'sofia',sex:'f',fn:'София',pn:'Алексеевна',ln:'Данилова',father:'root',mother:'wife',story:'Дочь Алексея и Александры.',notes:'Со слов Алексея, 25.12.2026. Отчество и фамилия — по отцу, проверить. Узнать дату рождения.'},
-    anton:{...base,id:'anton',fn:'Антон',pn:'Алексеевич',ln:'Данилов',father:'father',mother:'mother',story:'Родной брат Алексея.',notes:'Со слов Алексея, 25.12.2026. Узнать год рождения.'},
-    sasha:{...base,id:'sasha',sex:'f',fn:'Александра',pn:'Алексеевна',ln:'Данилова',father:'father',mother:'mother',story:'Родная сестра Алексея.',notes:'Со слов Алексея, 25.12.2026. Узнать год рождения; фамилия может быть другой, если замужем.'},
+    anton:{...base,id:'anton',fn:'Антон',pn:'Вадимович',ln:'Мокрушин',mother:'mother',story:'Брат Алексея по маме: мама у них общая — Галина Владимировна, отцы разные. Отец Антона — Вадим Мокрушин.',notes:'Со слов Алексея, 25.12.2026. Узнать год рождения.'},
+    sasha:{...base,id:'sasha',sex:'f',fn:'Александра',pn:'Вадимовна',ln:'Мокрушина',mother:'mother',story:'Сестра Алексея по маме: мама у них общая — Галина Владимировна, отцы разные. Отец Александры — Вадим Мокрушин.',notes:'Со слов Алексея, 25.12.2026. Узнать год рождения; фамилия может быть другой, если замужем.'},
     uncleD:{...base,id:'uncleD',fn:'',ln:'Данилов',father:'ggf1',notes:'Брат Александра Егоровича, отец Вячеслава (Славы). Добавлен 24.12.2026 как связующее звено: имя неизвестно. Предполагается, что Слава — двоюродный брат по отцовской линии (фамилия Данилов); если родство через сестру — исправить.'},
     slava:{...base,id:'slava',fn:'Вячеслав',ln:'Данилов',father:'uncleD',notes:'Двоюродный брат Алексея Александровича — со слов родных, 24.12.2026. В семье — Слава; полное имя Вячеслав (со слов родных, 24.12.2026). Узнать отчество и год рождения.'},
     ggf3:{...base,id:'ggf3',fn:'Георгий',ln:'Трефилов',sources:'Поиск 24.12.2026 (Башкирия): ничего подходящего. На pamyat-naroda.ru 89 записей «Трефилов Георгий», почти все из Пермского края, Удмуртии и Урала, из Башкирии на первых страницах нет. Нужны отчество, год и место рождения. Повторный поиск 25.12.2026: Георгиев Трефиловых, призванных или родившихся в Башкирии, в базе нет. Фамилия Трефилов типична для Пермского края и Удмуртии — возможно, семья приехала в Уфу оттуда. Что поможет: год и место рождения деда Владимира Георгиевича.',notes:'Имя взято из отчества сына.'},
@@ -264,7 +264,7 @@ function mine(){
 
 /* ---------- хранение ---------- */
 let D;
-const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-42',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-43',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function load(){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('s').objectStore('s').get('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})}catch{}}
 async function save(){try{const db=await idb();const t=db.transaction('s','readwrite');t.objectStore('s').put(D,'d');t.onerror=t.onabort=fail}catch{fail()}}
 const fail=()=>alert('Браузер не смог сохранить изменения. Сохраните копию через меню «Семейное древо».');
@@ -284,7 +284,7 @@ function relation(id,deep=0){
   if(a){const g=a.gen;if(g===1)return f?'мать':'отец';const base=f?'бабушка':'дедушка';return g>5?`${base} (${g-2}×пра)`:'пра'.repeat(g-2)+base}
   const r=P(D.root);
   if(kids(D.root).some(k=>k.id===id))return f?'дочь':'сын';
-  const p=P(id);if((r.father&&p.father===r.father)||(r.mother&&p.mother===r.mother))return f?'сестра':'брат';
+  const p=P(id),sf=r.father&&p.father===r.father,sm=r.mother&&p.mother===r.mother;if(sf&&sm)return f?'сестра':'брат';if(sm)return f?'сестра по маме':'брат по маме';if(sf)return f?'сестра по папе':'брат по папе';
   const ra=ancestors(D.root);let best=null;
   for(const[x,v]of ancestors(id)){const g=x===D.root?0:ra.get(x)?.gen;if(g==null)continue;if(!best||v.gen+g<best.d+best.g)best={d:v.gen,g}}
   if(best){const{d,g}=best,F=(m,w)=>f?w:m;
@@ -615,13 +615,15 @@ function schemeLayout(){
   return {pos,anc,maxG,minG,y,minX:Math.min(...xs)-SW/2,maxX:Math.max(...xs)+SW/2,rest}}
 function renderScheme(){
   const L=schemeLayout(),{pos,anc,y}=L,cx=id=>pos[id].x,lines=[];
-  const fam={};for(const id of Object.keys(pos)){const p=P(id),f=p.father&&pos[p.father]?p.father:'',m=p.mother&&pos[p.mother]?p.mother:'';if(f||m)(fam[f+'|'+m]=fam[f+'|'+m]||[]).push(id)}
+  const half=[],ht=[],fam={};for(const id of Object.keys(pos)){const p=P(id),f=p.father&&pos[p.father]?p.father:'',m=p.mother&&pos[p.mother]?p.mother:'';if(f||m)(fam[f+'|'+m]=fam[f+'|'+m]||[]).push(id)}
   for(const[key,ch]of Object.entries(fam)){const[f,m]=key.split('|');let dx,dy;
     if(f&&m){const a=pos[f].x<pos[m].x?f:m,b=a===f?m:f,yy=y(pos[f].g)+SH/2;lines.push(`M${cx(a)+SW/2} ${yy}H${cx(b)-SW/2}`);dx=(cx(a)+cx(b))/2;dy=yy}
     else{const q=f||m;dx=cx(q);dy=y(pos[q].g)+SH}
-    const top=Math.min(...ch.map(c=>y(pos[c].g))),bar=top-VG/2,xs=ch.map(cx);
-    lines.push(`M${dx} ${dy}V${bar}`);const lo=Math.min(dx,...xs),hi=Math.max(dx,...xs);if(hi>lo)lines.push(`M${lo} ${bar}H${hi}`);
-    for(const c of ch)lines.push(`M${cx(c)} ${bar}V${y(pos[c].g)}`)}
+    const isH=!(f&&m)&&Object.keys(fam).some(k2=>k2!==key&&k2.split('|').includes(f||m)&&!k2.split('|').includes('')),out=isH?half:lines;
+    const top=Math.min(...ch.map(c=>y(pos[c].g))),bar=top-VG/2-(isH?16:0),xs=ch.map(cx);
+    out.push(`M${dx} ${dy}V${bar}`);const lo=Math.min(dx,...xs),hi=Math.max(dx,...xs);if(hi>lo)out.push(`M${lo} ${bar}H${hi}`);
+    for(const c of ch)out.push(`M${cx(c)} ${bar}V${y(pos[c].g)}`);
+    if(isH)ht.push(`<text x="${(lo+Math.min(hi,dx))/2}" y="${bar-6}" text-anchor="middle">${f?'общий папа, другая мама':'общая мама, другой отец'}</text>`)}
   const names={0:'Вы',1:'Родители',2:'Дедушки и бабушки',3:'Прадеды',4:'Прапрадеды'};
   const gl=[];for(let g=Math.max(L.minG,0);g<=L.maxG;g++){const n=[...anc.values()].filter(a=>a.gen===g).length;gl.push(`<div class="sc-g" style="left:${L.minX-200}px;top:${y(g)+SH/2-18}px">${names[g]||`${g}-е колено`}<small>${g?'известно: '+n:''}</small></div>`)}
   const card=id=>{const p=P(id),n=D.arts.filter(a=>a.who===id).length,r=relation(id);
@@ -629,7 +631,7 @@ function renderScheme(){
       <div class="sc-r">${esc(r)}</div><div class="sc-n"><div class="sc-a" ${p.photo?`style="background-image:url('${esc(p.photo)}')"`:''}>${p.photo?'':esc(ini(p))}</div><div><b>${esc([p.fn,p.pn].filter(Boolean).join(' ')||'Имя неизвестно')}</b><span>${esc(p.ln)}</span></div></div>
       <div class="sc-y">${esc(years(p)||'годы неизвестны')}</div><div class="sc-b">${esc(p.brief||p.place||'')}</div>${n?`<span class="sc-d" title="Документы и фото">📎 ${n}</span>`:''}</div>`};
   const W=L.maxX-L.minX+260,H=y(L.minG)+SH;
-  $('#sch').innerHTML=`<svg width="${W}" height="${H}"><path d="${lines.join('')}" fill="none" stroke="#a9aa9e" stroke-width="1.6" stroke-linejoin="round"/></svg>${gl.join('')}${Object.keys(pos).map(card).join('')}`;
+  $('#sch').innerHTML=`<svg width="${W}" height="${H}"><path d="${lines.join('')}" fill="none" stroke="#a9aa9e" stroke-width="1.6" stroke-linejoin="round"/><path d="${half.join('')}" fill="none" stroke="#c0876b" stroke-width="1.6" stroke-dasharray="6 5"/><g font-size="12" fill="#b0785c" font-style="italic" font-family="Source Serif 4,Georgia,serif">${ht.join('')}</g></svg>${gl.join('')}${Object.keys(pos).map(card).join('')}`;
   schB={x0:L.minX-210,x1:L.maxX+20,y0:-20,y1:H+20,pos,y};
   if(!schFit){fitScheme();schFit=true}else applySch()}
 function applySch(){$('#sch').style.transform=`translate(${sc.x}px,${sc.y}px) scale(${sc.k})`;if(view==='scheme')$('#zfit').textContent=Math.round(sc.k*100)+'%'}
