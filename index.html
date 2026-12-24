@@ -83,7 +83,27 @@ h3{font-size:19px;margin:22px 0 10px}
 .sc-g{position:absolute;width:170px;text-align:right;font:italic 16px var(--serif);color:var(--mut);line-height:1.2}
 .sc-g small{display:block;font:11px Inter,system-ui,sans-serif;font-style:normal;color:#a2a399;margin-top:3px}
 #v-tree,#v-scheme{background-color:var(--bg)}
-#map{position:absolute;inset:0;background:#dde8ea}
+#map{position:absolute;inset:0;background:#efe9dc}
+#map .leaflet-tile-pane{filter:sepia(.45) saturate(.75) contrast(.92) brightness(1.04)}
+.mk2{display:flex;align-items:center;height:30px;filter:drop-shadow(0 3px 6px #0003);transition:transform .15s}
+.mk2:hover{transform:scale(1.15)}
+.mf{width:30px;height:30px;border-radius:50%;border:2.5px solid;background:#fffdf7 center/cover;display:grid;place-items:center;font:600 10px Inter,system-ui,sans-serif;font-style:normal;color:#4a4a42;flex:none}
+.mf+.mf{margin-left:-12px}.mf.more{width:30px;font-size:10px;background:#fffdf7}
+.mk2.q .mf{border-style:dashed;opacity:.85}
+.leaflet-tooltip.city span{font-weight:400;color:#8a7a5a;font-size:11px}
+.route{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-28}}
+#mleg{position:absolute;z-index:500;top:70px;left:14px;background:#fffdf7ee;backdrop-filter:blur(6px);border-radius:18px;padding:14px 14px 10px;box-shadow:0 6px 30px #0000001c;width:230px}
+#mleg>b{display:block;font:italic 20px var(--serif);margin-bottom:2px}#mleg small{display:block;color:var(--mut);font-size:11px;margin-bottom:8px}
+#mleg button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 6px;border-radius:9px;font-size:13px}
+#mleg button:hover{background:#0000000a}#mleg button i{width:11px;height:11px;border-radius:50%;flex:none}#mleg button em{margin-left:auto;color:var(--mut);font-style:normal;font-size:11px}
+#mleg button.off{opacity:.4}#mleg button.off i{background:#bbb!important}
+#mleg .tourb{display:block;margin:8px 0 4px;background:#b5473a;color:#fff;padding:9px 12px;font-weight:600}#mleg .tourb:hover{background:#9c3a2f}
+#mleg .tourb small{color:#ffffffc0;margin:2px 0 0;font-weight:400}#mleg .mq{margin:6px 0 0}
+#mcap{position:absolute;z-index:600;left:50%;bottom:84px;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.35s;width:min(520px,calc(100% - 28px));background:#fffdf7f5;border-radius:20px;padding:18px 22px 14px;box-shadow:0 10px 40px #0000002a}
+#mcap.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#mcap .my{font:italic 30px var(--serif);color:#b5473a;display:block;line-height:1}#mcap b{display:block;font-size:17px;margin:4px 0 6px}#mcap p{font-size:14px;line-height:1.5;margin-bottom:6px}
+#mcap .x{position:absolute;top:12px;right:14px}.mdots{display:flex;gap:5px;margin-top:8px}.mdots i{width:18px;height:4px;border-radius:2px;background:#e3dccd}.mdots i.on{background:#b5473a}
+@media(max-width:700px){#mleg{top:auto;bottom:80px;left:10px;width:200px;padding:10px}#mleg>small{display:none}#mcap{bottom:auto;top:66px}}
 .leaflet-tooltip.city{background:none;border:0;box-shadow:none;padding:0;font-weight:500;text-shadow:0 0 3px #fff,0 0 3px #fff}.city:before{display:none}
 .mk{background:#3d4c4a;color:#fff;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:12px;box-shadow:0 2px 8px #0003}
 #viewer{position:fixed;inset:0;z-index:1300;background:#161613;color:#eee;display:none;grid-template-columns:1fr minmax(280px,380px)}
@@ -197,7 +217,7 @@ function mine(){
     {id:'a_vi1',who:'vitya',year:1984,img:'dokumenty/vereshaki-shkola-s3.jpg',title:'«Выпускники Верещакской школы — солдаты Афганской войны», с. 3',text:'Школьный материал (учитель О. Литвинова). На этой странице — Виктор Пугачёв: окончил школу в 1984 году, курсы механизаторов, служил в Афганистане. Ниже школа благодарит матерей солдат, среди них Анастасия Ивановна Пугачёва.\n\nИсточник: https://sh-vereshhakskaya-r15.gosweb.gosuslugi.ru/netcat_files/33/377/2_6.pdf'},
     {id:'a_vi2',who:'vitya',year:1985,img:'dokumenty/foto-mozhet-byt-viktor.jpg',title:'Два неподписанных фото солдат (с. 5) — может быть, Виктор',text:'Снимки из того же школьного материала, страница 5. Подписей нет — показать родным, нет ли на них Виктора.'},
     {id:'a_zi1',who:'ggm4',year:1945,img:'dokumenty/zinaida-akt-medal-1945.jpg',title:'Акт о вручении медали «За победу над Германией», сентябрь 1945',text:'Помощник начальника Главного морского штаба ВМФ контр-адмирал вручил медали «За победу над Германией в Великой Отечественной войне 1941–1945 гг.» вольнонаёмному составу Главного морского штаба ВМФ (по указу от 9 мая 1945 г.).\n\n№ 5: Еремина Зинаида Андреевна — машинистка старшая секретного отдела Оперативного управления, удостоверение Г-0111951.\n\nИсточник: pamyat-naroda.ru (снимок прислала Галина Владимировна).'},
-    {id:'a_er3',who:'ggf4',year:1945,img:'dokumenty/eremin-mihail-foto.jpg',title:'Михаил Акимович Еремин — фото из учётно-послужной карточки',text:'Фото из учётно-послужной картотеки офицеров (ЦАМО), видна печать. Дата призыва в карточке — 12.12.1934, звание: техник-интендант 2 ранга, затем лейтенант интендантской службы. Источник: https://pamyat-naroda.ru/heroes/person-hero91757856/ . Нашёл Алексей, 25.12.2026.'},{id:'a_zi2',who:'ggm4',year:1930,img:'dokumenty/zinaida-foto.jpg',title:'Зинаида Андреевна в молодости',text:'Из семейного архива, прислала Галина Владимировна. На фото Зинаида Андреевна (урожд. Корнева) — подтвердили родные.'},
+    {id:'a_er3',who:'ggf4',year:1945,img:'dokumenty/eremin-mihail-foto.jpg',title:'Михаил Акимович Еремин — фото из учётно-послужной карточки',text:'Фото из учётно-послужной картотеки офицеров (ЦАМО), видна печать. Дата призыва в карточке — 12.12.1934, звание: техник-интендант 2 ранга, затем лейтенант интендантской службы. Источник: https://pamyat-naroda.ru/heroes/person-hero91757856/ . Нашёл Алексей, 25.12.2026.'},{id:'a_gf1',who:'gf1',year:1974,img:'dokumenty/aleksandr-egorovich-foto.jpg',title:'Александр Егорович в молодости',text:'Фото в военной форме, под ней тельняшка — вероятно, времён срочной службы. Прислал Алексей, 25.12.2026. Год примерный.'},{id:'a_root1',who:'root',year:2015,img:'dokumenty/aleksey-foto.jpg',title:'Алексей Алексеевич',text:'Прислал Алексей, 25.12.2026. Год примерный.'},{id:'a_zi2',who:'ggm4',year:1930,img:'dokumenty/zinaida-foto.jpg',title:'Зинаида Андреевна в молодости',text:'Из семейного архива, прислала Галина Владимировна. На фото Зинаида Андреевна (урожд. Корнева) — подтвердили родные.'},
     {id:'a_an1',who:'ggm2',year:1984,img:'dokumenty/vereshaki-shkola-s3.jpg',title:'Упоминание Анастасии Ивановны Пугачёвой',text:'В школьном материале о выпускниках-«афганцах» школа низко кланяется матерям солдат, в том числе Анастасии Ивановне Пугачёвой, — матери Виктора.\n\nИсточник: https://sh-vereshhakskaya-r15.gosweb.gosuslugi.ru/netcat_files/33/377/2_6.pdf'}
   ];
   
@@ -209,10 +229,10 @@ function mine(){
     ggf3:'отчество и год неизвестны',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',wife:'жена Алексея',anton:'брат Алексея',sasha:'сестра Алексея',sofia:'дочь Алексея и Александры',natasha:'сестра папы',sergeyN:'сын тёти Наташи',ilya:'сын Вячеслава Данилова',
     vitya:'выпуск 1984 · служил в Афганистане',tolya:'брат бабушки Любы'};
   const D0={root:'root',arts:ARTS,people:{
-    root:{...base,id:'root',fn:'Алексей',pn:'Алексеевич',born:1995,place:'Норильск',father:'father',mother:'mother',story:'Родился 4 октября 1995 года в Норильске.'},
+    root:{...base,id:'root',photo:'dokumenty/aleksey-foto.jpg',fn:'Алексей',pn:'Алексеевич',born:1995,place:'Норильск',father:'father',mother:'mother',story:'Родился 4 октября 1995 года в Норильске.'},
     father:{...base,id:'father',fn:'Алексей',pn:'Александрович',born:1976,father:'gf1',mother:'gm1',story:'Родился 17 мая 1976 года.'},
     mother:{...base,id:'mother',sex:'f',fn:'Галина',pn:'Владимировна',ln:'Данилова',born:1967,father:'gf2',mother:'gm2',story:'Родилась 13 февраля 1967 года.',notes:'Девичья фамилия — Трефилова.'},
-    gf1:{...base,id:'gf1',fn:'Александр',pn:'Егорович',born:1955,father:'ggf1',place:'Тульская область',notes:'Место рождения — Тульская область, «кажется» (со слов родных, 24.12.2026). Раньше называли Рязанскую область — уточнить. Узнать район или село. Живёт в Удельной.'},
+    gf1:{...base,id:'gf1',photo:'dokumenty/aleksandr-egorovich-foto.jpg',fn:'Александр',pn:'Егорович',born:1955,father:'ggf1',place:'Тульская область',notes:'Место рождения — Тульская область, «кажется» (со слов родных, 24.12.2026). Раньше называли Рязанскую область — уточнить. Узнать район или село. Живёт в Удельной.'},
     gm1:{...base,id:'gm1',sex:'f',fn:'Любовь',pn:'Ивановна',ln:'Данилова',born:1957,father:'ggf2',mother:'ggm2',place:'Верещаки, Брянская область',story:'Бабушка по отцу, до замужества Пугачева. Связана с деревней Верещаки Брянской области.',notes:'Год рождения примерный — «приблизительно 57» (со слов родных, 24.12.2026). Живёт в Удельной. Уточнить, родилась ли в Верещаках. Точка на карте поставлена приблизительно.'},
     tolya:{...base,id:'tolya',fn:'Анатолий',pn:'Иванович',ln:'Пугачев',father:'ggf2',mother:'ggm2',notes:'Брат Любови Ивановны, в семье называют Толя. Отчество предположено.'},
     vitya:{...base,id:'vitya',fn:'Виктор',pn:'Иванович',ln:'Пугачев',father:'ggf2',mother:'ggm2',place:'Верещаки, Брянская область',story:'Окончил Верещакскую школу в 1984 году, затем курсы механизаторов. В восемнадцать лет попал на войну в Афганистане и, как пишет школа, «с честью выполнил свой солдатский долг».',notes:'В семье — Витя. Что в школьном материале именно он, подтвердил Алексей 24.12.2026. Родился примерно в 1966 году — уточнить точную дату. Подписанного фото Виктора в школьном документе нет; на с. 5 есть два неподписанных снимка солдат — показать родным, нет ли там его.',sources:'Источник: «Выпускники Верещакской школы — солдаты Афганской войны», материал Верещакской средней школы (учитель О. Литвинова): https://sh-vereshhakskaya-r15.gosweb.gosuslugi.ru/netcat_files/33/377/2_6.pdf'},
@@ -244,7 +264,7 @@ function mine(){
 
 /* ---------- хранение ---------- */
 let D;
-const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-40',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-42',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function load(){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('s').objectStore('s').get('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})}catch{}}
 async function save(){try{const db=await idb();const t=db.transaction('s','readwrite');t.objectStore('s').put(D,'d');t.onerror=t.onabort=fail}catch{fail()}}
 const fail=()=>alert('Браузер не смог сохранить изменения. Сохраните копию через меню «Семейное древо».');
@@ -482,24 +502,82 @@ for(const s of ['#v-arch','#v-time','#v-story'])$(s).onclick=e=>{const t=e.targe
   else download('family-story.html',`<!DOCTYPE html><meta charset="utf-8"><title>Родословная Даниловых</title><body style="max-width:620px;margin:40px auto;font:17px/1.7 Georgia">${storyHtml()}`,'text/html')};
 
 /* ---------- карта ---------- */
-let map,layer;
+const BR={d:['Даниловы','#3b6ea5'],p:['Пугачёвы','#4f8a5b'],t:['Трефиловы','#c08a2e'],e:['Еремины и Корневы','#b5473a'],o:['Другие','#6d6e66']};
+const STOPS=[
+ {id:'norilsk',n:'Норильск',ll:[69.35,88.2],br:'d',who:['root','father','mother'],y:1995,t:'Здесь 4 октября 1995 года родился Алексей Алексеевич Данилов.'},
+ {id:'udel',n:'Удельная',ll:[55.63,38.04],br:'d',who:['gf1','gm1'],t:'Здесь живут дедушка Александр Егорович и бабушка Любовь Ивановна.',q:'Какая именно Удельная — уточнить; точка поставлена на подмосковную.'},
+ {id:'tula',n:'Тульская область',ll:[53.9,37.6],br:'d',who:['gf1','ggf1'],y:1955,t:'Отсюда, по словам родных, родом дедушка Александр Егорович (1955).',q:'Со слов «кажется» — не подтверждено. Раньше называли Рязанскую область.'},
+ {id:'vereshaki',n:'Верещаки',ll:[52.6,31.75],br:'p',who:['ggf2','ggm2','gm1','tolya','vitya'],t:'Родное село Пугачёвых в Новозыбковском районе Брянщины. Здесь жили прадед Иван и прабабушка Анастасия, выросли бабушка Люба, Анатолий и Виктор. Виктор окончил Верещакскую школу в 1984 году.',q:'Точка поставлена приблизительно.'},
+ {id:'afgan',n:'Афганистан',ll:[34.53,69.17],br:'p',who:['vitya'],y:1985,t:'В восемнадцать лет Виктор Иванович Пугачёв попал на войну в Афганистане.',q:'Место службы неизвестно — точка условно в Кабуле.'},
+ {id:'ufa',n:'Уфа',ll:[54.73,55.97],br:'t',who:['gf2'],t:'Здесь живёт дедушка Владимир Георгиевич Трефилов. В молодости служил в Германии.'},
+ {id:'perm',n:'Пермский край',ll:[58.01,56.23],br:'t',who:['ggf3'],t:'Фамилия Трефилов чаще всего встречается в Пермском крае и Удмуртии — возможно, предки прадеда Георгия отсюда.',q:'Версия, не подтверждена.'},
+ {id:'pokr',n:'Покровское',ll:[55.7,52.15],br:'e',who:['ggf4','akimEr'],y:1912,t:'22 ноября 1912 года здесь, в Елабужском районе Татарии, родился прадед Михаил Акимович Еремин. Его мать жила в Елабуге, на Московской улице, 30.'},
+ {id:'sterl',n:'Стерлитамак',ll:[53.63,55.95],br:'e',who:['ggf4'],y:1934,t:'12 декабря 1934 года Михаила Акимовича, бухгалтера, призвал в армию Стерлитамакский горвоенкомат.'},
+ {id:'lub',n:'Люберцы',ll:[55.68,37.89],br:'e',who:['ggf4'],y:1941,t:'24 июня 1941 года, через два дня после начала войны, — призыв через Ухтомский райвоенкомат под Москвой.'},
+ {id:'holm',n:'Холм-Жирковский',ll:[55.47,33.5],br:'e',who:['ggf4'],y:1942,t:'Зима 1941–42: техник-интендант 2 ранга 262-й дивизии. 39-я армия держит выступ глубоко в тылу немцев.'},
+ {id:'rzhev',n:'Ржев',ll:[56.26,34.33],br:'e',who:['ggf4'],y:1942,t:'Июль 1942: немецкая операция «Зейдлиц», 39-я армия в окружении. 29 июля Михаил Акимович попал в плен.'},
+ {id:'zieg',n:'Цигенхайн · шталаг IX A',ll:[50.92,9.25],br:'e',who:['ggf4'],y:1942,t:'Лагерь военнопленных шталаг IX A в Гессене, лагерный номер 75813. Немцы завели на него карточку.'},
+ {id:'sulza',n:'Бад-Сульца · шталаг IX C',ll:[51.09,11.62],br:'e',who:['ggf4'],y:1945,t:'С 18 марта 1943 года — шталаг IX C в Тюрингии. В апреле 1945 года — свобода, вероятно, пришедшая с 3-й армией США.',q:'Кто освободил — вывод, в документах не записано.'},
+ {id:'krasn',n:'Красноусольский',ll:[53.89,56.49],br:'e',who:['gm2','ggf4','ggm4','borisEr'],y:1938,t:'27 января 1938 года здесь родилась бабушка Эмилия Михайловна. После войны Михаил Акимович вернулся и стоял на учёте в военкомате Гафурийского района.'},
+ {id:'moscow',n:'Москва',ll:[55.75,37.62],br:'e',who:['ggm4'],y:1945,t:'Прабабушка Зинаида Андреевна в войну работала старшей машинисткой секретного отдела Главного морского штаба ВМФ. В 1945 году — медаль «За победу над Германией».'}
+];
+const ROUTE=['pokr','sterl','lub','holm','rzhev','zieg','sulza','krasn'];
+const ROUTE_Y={pokr:'1912',sterl:'1934',lub:'1941',holm:'1941–42',rzhev:'29 июля 1942',zieg:'1942',sulza:'1943–1945',krasn:'после войны'};
+let map,layer,routeL,hidden=new Set(),tour=null;
+function mapStops(){
+  const st=STOPS.map(s=>({...s,who:s.who.filter(i=>D.people[i])})).filter(s=>s.who.length),seen=new Set(st.flatMap(s=>s.who)),extra={};
+  for(const p of Object.values(D.people))if(p.place&&!seen.has(p.id)){const ll=D.geo?.[p.place]||CITIES[p.place];if(ll)(extra[p.place]=extra[p.place]||{id:'x'+p.place,n:p.place,ll,br:'o',who:[],t:''}).who.push(p.id)}
+  return st.concat(Object.values(extra));
+}
+function face(p,c){const ph=p.photo?`background-image:url('${esc(p.photo)}')`:'';return `<i class="mf" style="border-color:${c};${ph}">${p.photo?'':esc(ini(p))}</i>`}
 function renderPlaces(){
   if(!window.L){$('#map').innerHTML='<p style="padding:120px;text-align:center">Для карты нужен интернет.</p>';return}
   const first=!map;
-  if(first){map=L.map('map',{zoomControl:false});L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:16}).addTo(map);map.attributionControl.setPosition('topright');layer=L.layerGroup().addTo(map);map.on('zoomend',labels)}
+  if(first){
+    map=L.map('map',{zoomControl:false,worldCopyJump:true,minZoom:2});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© участники OpenStreetMap',maxZoom:16}).addTo(map);
+    map.attributionControl.setPosition('bottomleft');layer=L.layerGroup().addTo(map);map.on('zoomend',labels);
+    $('#v-places').insertAdjacentHTML('beforeend','<div id="mleg"></div><div id="mcap"></div>');
+    $('#mleg').onclick=e=>{const b=e.target.closest('[data-br]'),t=e.target.closest('[data-tour]');
+      if(b){const k=b.dataset.br;hidden.has(k)?hidden.delete(k):hidden.add(k);renderPlaces()}
+      if(t){tour?stopTour():startTour()}};
+    $('#mcap').onclick=e=>{if(e.target.closest('[data-stop]'))stopTour();else{const p=e.target.closest('[data-p]');if(p)openPerson(p.dataset.p)}};
+  }
   map.invalidateSize();layer.clearLayers();
-  const by={};for(const p of Object.values(D.people))if(p.place)(by[p.place]=by[p.place]||[]).push(p);
-  const pts=[];
-  for(const[n,l]of Object.entries(by)){const ll=D.geo?.[n]||CITIES[n];if(!ll)continue;pts.push(ll);
-    const s=Math.min(52,26+Math.sqrt(l.length)*5);
-    L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="mk" style="width:${s}px;height:${s}px">${l.length}</div>`,iconSize:[s,s]})}).addTo(layer)
-    .bindTooltip(esc(n),{direction:'bottom',offset:[0,s/2],className:'city'})
-    .on('click',()=>{cur=null;$('#panel').innerHTML=`<button class="x" data-a="close">✕</button><h2 style="margin:30px 0 4px">${esc(n)}</h2><p class="mut" style="margin-bottom:12px">Людей: ${l.length}</p>${l.sort((a,b)=>a.born-b.born).map(p=>prow(p,[years(p),relation(p.id)].filter(Boolean).join(' · '))).join('')}`;$('#panel').classList.add('on')})}
-  if(first){if(pts.length)map.fitBounds(pts,{padding:[70,70]});else map.setView([56,44],4)}
+  const st=mapStops(),pts=[],cnt={};
+  for(const s of st)cnt[s.br]=(cnt[s.br]||0)+1;
+  $('#mleg').innerHTML=`<b>Карта семьи</b><small>где родились, жили, служили и воевали</small>`+
+    Object.entries(BR).filter(([k])=>cnt[k]).map(([k,[n,c]])=>`<button data-br="${k}" class="${hidden.has(k)?'off':''}"><i style="background:${c}"></i>${n}<em>${cnt[k]}</em></button>`).join('')+
+    (D.people.ggf4?`<button data-tour class="tourb">${tour?'■ Остановить':'▶ Путь прадеда Михаила'}<small>Покровское → Ржев → плен → домой</small></button>`:'')+
+    `<small class="mq">пунктир — место под вопросом</small>`;
+  const byId={};
+  for(const s of st){byId[s.id]=s;if(hidden.has(s.br))continue;pts.push(s.ll);
+    const c=BR[s.br][1],ppl=s.who.map(P).filter(Boolean),show=ppl.slice(0,3),more=ppl.length-show.length,w=30+18*(show.length-1)+(more?22:0);
+    const html=`<div class="mk2${s.q?' q':''}" style="--c:${c}">${show.map(p=>face(p,c)).join('')}${more?`<i class="mf more" style="border-color:${c}">+${more}</i>`:''}</div>`;
+    L.marker(s.ll,{icon:L.divIcon({className:'',html,iconSize:[w,30],iconAnchor:[w/2,15]})}).addTo(layer)
+     .bindTooltip(esc(s.n)+(s.y?` <span>${s.y}</span>`:''),{direction:'bottom',offset:[0,14],className:'city'})
+     .on('click',()=>openStop(s));
+  }
+  if(!hidden.has('e')&&ROUTE.every(i=>byId[i])){
+    const ll=ROUTE.map(i=>byId[i].ll);
+    L.polyline(ll,{color:'#fff',weight:6,opacity:.7,interactive:false}).addTo(layer);
+    routeL=L.polyline(ll,{color:BR.e[1],weight:2.5,dashArray:'6 8',className:'route',interactive:false}).addTo(layer);
+  }
+  if(first){if(pts.length)map.fitBounds(pts,{paddingTopLeft:[270,80],paddingBottomRight:[80,100]});else map.setView([56,44],4)}
   labels();
 }
-function labels(){const taken=[],l=layer.getLayers().sort((a,b)=>b.options.icon.options.iconSize[0]-a.options.icon.options.iconSize[0]);
-  for(const m of l){const t=m.getTooltip(),q=map.latLngToContainerPoint(m.getLatLng()),free=!taken.some(o=>Math.abs(o.x-q.x)<85&&Math.abs(o.y-q.y)<44);
+function openStop(s){cur=null;const ppl=s.who.map(P).filter(Boolean);
+  $('#panel').innerHTML=`<button class="x" data-a="close">✕</button><p class="mut" style="margin:30px 0 2px;color:${BR[s.br][1]}">${BR[s.br][0]}${s.y?' · '+s.y:''}</p><h2 style="margin:0 0 10px">${esc(s.n)}</h2>${s.t?`<p style="margin-bottom:10px">${esc(s.t)}</p>`:''}${s.q?`<p class="mut" style="font-style:italic;margin-bottom:12px">${esc(s.q)}</p>`:''}${ppl.sort((a,b)=>(a.born||9999)-(b.born||9999)).map(p=>prow(p,[years(p),relation(p.id)].filter(Boolean).join(' · '))).join('')}`;
+  $('#panel').classList.add('on')}
+function startTour(){closePanel();hidden.delete('e');tour={i:0};renderPlaces();step()}
+function step(){if(!tour)return;const s=STOPS.find(x=>x.id===ROUTE[tour.i]);if(!s){stopTour();return}
+  map.flyTo(s.ll,tour.i===5||tour.i===6?6:6,{duration:1.8});
+  $('#mcap').innerHTML=`<button data-stop class="x">✕</button><span class="my">${ROUTE_Y[s.id]}</span><b>${esc(s.n)}</b><p>${esc(s.t)}</p>${s.q?`<p class="mut"><i>${esc(s.q)}</i></p>`:''}<div class="mdots">${ROUTE.map((_,j)=>`<i class="${j<=tour.i?'on':''}"></i>`).join('')}</div>`;
+  $('#mcap').classList.add('on');
+  tour.t=setTimeout(()=>{if(!tour)return;tour.i++;if(tour.i>=ROUTE.length){tour.t=setTimeout(stopTour,1500);return}step()},6500)}
+function stopTour(){if(tour)clearTimeout(tour.t);tour=null;$('#mcap')?.classList.remove('on');if(map&&view==='places'){renderPlaces();const p=mapStops().filter(s=>!hidden.has(s.br)).map(s=>s.ll);if(p.length)map.flyToBounds(p,{paddingTopLeft:[270,80],paddingBottomRight:[80,100],duration:1.2})}}
+function labels(){const taken=[],l=layer.getLayers().filter(m=>m.options.icon&&m.getTooltip()).sort((a,b)=>b.options.icon.options.iconSize[0]-a.options.icon.options.iconSize[0]);
+  for(const m of l){const t=m.getTooltip();if(!t)continue;const q=map.latLngToContainerPoint(m.getLatLng()),free=!taken.some(o=>Math.abs(o.x-q.x)<95&&Math.abs(o.y-q.y)<48);
     if(free)taken.push(q);if(t.options.permanent!==free){const text=t.getContent(),opt={...t.options,permanent:free};m.unbindTooltip().bindTooltip(text,opt)}}}
 
 /* ---------- схема (классическое древо) ---------- */
@@ -573,7 +651,7 @@ function focusScheme(id){if(!schB?.pos[id])return;const k=Math.max(sc.k,.8),px=s
 
 /* ---------- общее ---------- */
 let view='tree';
-function setView(v){view=v;closePanel();
+function setView(v){if(tour){clearTimeout(tour.t);tour=null;$('#mcap')?.classList.remove('on')}view=v;closePanel();
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   $('#treetools').style.display=v==='tree'?'':'none';$('#zoomtools').style.display=v==='tree'||v==='places'||v==='scheme'?'':'none';
