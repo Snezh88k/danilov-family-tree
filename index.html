@@ -206,7 +206,7 @@ function mine(){
     gf1:'Тульская обл. (?) · Удельная',gm1:'урожд. Пугачёва · Верещаки',
     gf2:'служил в Германии · Уфа',gm2:'урожд. Еремина · Красноусольский',
     ggf1:'имя по отчеству деда',ggf2:'Верещаки, Брянщина',ggm2:'Верещаки · мать «афганца» Виктора',
-    ggf3:'имя по отчеству деда',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',
+    ggf3:'имя по отчеству деда',ggf4:'39-я армия · плен 1942–1945',akimEr:'прапрадед',ggm4:'урожд. Корнева · Главморштаб',slava:'двоюродный брат папы',uncleD:'брат деда Александра',borisEr:'брат бабушки Эмилии',olga:'урожд. Трефилова · сестра мамы',starkovV:'муж тёти Ольги',ivanSt:'сын тёти Ольги',
     vitya:'выпуск 1984 · служил в Афганистане',tolya:'брат бабушки Любы'};
   const D0={root:'root',arts:ARTS,people:{
     root:{...base,id:'root',fn:'Алексей',pn:'Алексеевич',born:1995,place:'Норильск',father:'father',mother:'mother',story:'Родился 4 октября 1995 года в Норильске.'},
@@ -225,6 +225,9 @@ function mine(){
     akimEr:{...base,id:'akimEr',fn:'Аким',ln:'Еремин',story:'Отец Михаила Акимовича Еремина. Имя записано в немецкой карточке военнопленного сына.',notes:'Семья, вероятно, из села Покровское Елабужского района Татарии; в 1942 году родные Михаила жили в Елабуге, на Московской улице, 30.',sources:'Карточка военнопленного М. А. Еремина, оборот (ЦАМО): https://obd-memorial.ru/html/info.htm?id=272104693'},
     ggm4:{...base,id:'ggm4',sex:'f',fn:'Зинаида',pn:'Андреевна',ln:'Еремина',born:1912,photo:'dokumenty/zinaida-portret.jpg',story:'Урождённая Корнева. Родилась в 1912 году. Мать бабушки Эмилии. В войну работала вольнонаёмной старшей машинисткой секретного отдела Оперативного управления Главного морского штаба ВМФ. В сентябре 1945 года награждена медалью «За победу над Германией в Великой Отечественной войне 1941–1945 гг.» (удостоверение Г-0111951).',notes:'Со слов Галины Владимировны, 25.12.2026. Акт о вручении медали и фото прислала Галина 25.12.2026. Что на фото Зинаида Андреевна, подтвердил Алексей 25.12.2026. Главный морской штаб в войну — Москва; Михаил Акимович после плена тоже записан в документе Ухтомского РВК Московской области. Узнать место рождения и годы жизни.',sources:'Акт о вручении медалей «За победу над Германией» вольнонаёмному составу Главного морского штаба ВМФ, сентябрь 1945 г., № 5 в списке (pamyat-naroda.ru, снимок прислала Галина).',events:[{y:1945,t:'Медаль «За победу над Германией»',d:'Главный морской штаб ВМФ'}]},
     borisEr:{...base,id:'borisEr',fn:'Борис',pn:'Михайлович',ln:'Еремин',father:'ggf4',mother:'ggm4',story:'Брат бабушки Эмилии.',notes:'Брат бабушки Эмилии — со слов родных, 24.12.2026. Сын Михаила Акимовича Еремина и Зинаиды Андреевны Корневой. Узнать год рождения и где жил.'},
+    olga:{...base,id:'olga',sex:'f',fn:'Ольга',pn:'Владимировна',ln:'Старкова',father:'gf2',mother:'gm2',story:'Дочь Владимира Георгиевича и Эмилии Михайловны Трефиловых, сестра мамы Галины. Замужем за Владимиром Старковым, у них сын Иван.',notes:'Со слов Алексея, 25.12.2026. Фамилия Старкова — по мужу; девичья — Трефилова. Узнать год рождения и где живёт.'},
+    starkovV:{...base,id:'starkovV',fn:'Владимир',ln:'Старков',story:'Муж тёти Ольги, отец Ивана.',notes:'Со слов Алексея, 25.12.2026. Узнать отчество и год рождения.'},
+    ivanSt:{...base,id:'ivanSt',fn:'Иван',pn:'Владимирович',ln:'Старков',father:'starkovV',mother:'olga',story:'Сын Ольги и Владимира Старковых, двоюродный брат Алексея.',notes:'Со слов Алексея, 25.12.2026. Отчество — по отцу. Узнать год рождения.'},
     uncleD:{...base,id:'uncleD',fn:'',ln:'Данилов',father:'ggf1',notes:'Брат Александра Егоровича, отец Вячеслава (Славы). Добавлен 24.12.2026 как связующее звено: имя неизвестно. Предполагается, что Слава — двоюродный брат по отцовской линии (фамилия Данилов); если родство через сестру — исправить.'},
     slava:{...base,id:'slava',fn:'Вячеслав',ln:'Данилов',father:'uncleD',notes:'Двоюродный брат Алексея Александровича — со слов родных, 24.12.2026. В семье — Слава; полное имя Вячеслав (со слов родных, 24.12.2026). Узнать отчество и год рождения.'},
     ggf3:{...base,id:'ggf3',fn:'Георгий',ln:'Трефилов',sources:'Поиск 24.12.2026 (Башкирия): ничего подходящего. На pamyat-naroda.ru 89 записей «Трефилов Георгий», почти все из Пермского края, Удмуртии и Урала, из Башкирии на первых страницах нет. Нужны отчество, год и место рождения.',notes:'Имя взято из отчества сына.'}}};
@@ -234,7 +237,7 @@ function mine(){
 
 /* ---------- хранение ---------- */
 let D;
-const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-34',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('family-tree-danilov-35',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function load(){try{const db=await idb();return await new Promise(ok=>{const r=db.transaction('s').objectStore('s').get('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()})}catch{}}
 async function save(){try{const db=await idb();const t=db.transaction('s','readwrite');t.objectStore('s').put(D,'d');t.onerror=t.onabort=fail}catch{fail()}}
 const fail=()=>alert('Браузер не смог сохранить изменения. Сохраните копию через меню «Семейное древо».');
@@ -248,7 +251,7 @@ const ini=p=>((p.fn||'?')[0]+(p.ln||'')[0]||'?').replace('undefined','');
 const kids=id=>Object.values(D.people).filter(p=>p.father===id||p.mother===id);
 function ancestors(start){const out=new Map([[start,{gen:0,paths:1}]]);let cur=[start];
   for(let g=1;cur.length&&g<30;g++){const nx=[];for(const id of cur){const p=P(id);for(const q of [p.father,p.mother])if(q&&P(q)){const o=out.get(q);if(o)o.paths++;else{out.set(q,{gen:g,paths:1});nx.push(q)}}}cur=nx}return out}
-function relation(id){
+function relation(id,deep=0){
   if(id===D.root)return 'это вы';
   const a=ancestors(D.root).get(id),f=P(id).sex==='f';
   if(a){const g=a.gen;if(g===1)return f?'мать':'отец';const base=f?'бабушка':'дедушка';return g>5?`${base} (${g-2}×пра)`:'пра'.repeat(g-2)+base}
@@ -265,6 +268,9 @@ function relation(id){
     if(d===2&&g===2)return F('двоюродный брат','двоюродная сестра');
     if(d===2&&g===3)return F('двоюродный дядя','двоюродная тётя');
     if(d===3&&g===3)return F('троюродный брат','троюродная сестра');}
+  if(!deep)for(const k of kids(id)){const sp=k.father===id?k.mother:k.father;if(!sp||!P(sp))continue;const rs=relation(sp,1);if(rs==='родственник')continue;
+    const gen={'тётя':'тёти','дядя':'дяди','сестра':'сестры','брат':'брата','мать':'матери','отец':'отца','бабушка':'бабушки','дедушка':'дедушки','двоюродная сестра':'двоюродной сестры','двоюродный брат':'двоюродного брата','двоюродная тётя':'двоюродной тёти','двоюродный дядя':'двоюродного дяди','дочь':'дочери','сын':'сына'}[rs];
+    return (f?'жена ':'муж ')+(gen||'('+rs+')')}
   return 'родственник';
 }
 
@@ -495,11 +501,12 @@ let sc={k:1,x:0,y:0},schFit=false,schB=null;
 function schemeLayout(){
   const anc=ancestors(D.root),pos={},done=new Set();
   const sibs=id=>{const p=P(id);return Object.values(D.people).filter(x=>x.id!==id&&!anc.has(x.id)&&((p.father&&x.father===p.father)||(p.mother&&x.mother===p.mother)))};
-  const dWm={},dW=id=>dWm[id]??=Math.max(SLOT,kids(id).filter(c=>!anc.has(c.id)).reduce((a,c)=>a+dW(c.id),0));
+  const sps=id=>[...new Set(kids(id).map(k=>k.father===id?k.mother:k.father))].filter(x=>x&&P(x)&&!anc.has(x));
+  const dWm={},dW=id=>dWm[id]??=Math.max(SLOT*(1+sps(id).length),kids(id).filter(c=>!anc.has(c.id)).reduce((a,c)=>a+dW(c.id),0));
   const bWm={},bw=id=>{if(bWm[id])return bWm[id];const p=P(id);bWm[id]=SLOT;
     const up=[p.father,p.mother].filter(q=>q&&P(q)).reduce((a,q)=>a+bw(q),0),row=SLOT+sibs(id).reduce((a,x)=>a+dW(x.id),0);
     return bWm[id]=Math.max(SLOT,up,row)};
-  const placeDesc=(id,left,g)=>{if(done.has(id))return;done.add(id);const w=dW(id),k=kids(id).filter(c=>!anc.has(c.id));pos[id]={x:left+w/2,g};
+  const placeDesc=(id,left,g)=>{if(done.has(id))return;done.add(id);const w=dW(id),k=kids(id).filter(c=>!anc.has(c.id)),sp=sps(id).filter(x=>!done.has(x));let px=left+(w-(1+sp.length)*SLOT)/2+SLOT/2;pos[id]={x:px,g};for(const q of sp){done.add(q);px+=SLOT;pos[q]={x:px,g}}
     let l=left+(w-k.reduce((a,c)=>a+dW(c.id),0))/2;for(const c of k){placeDesc(c.id,l,g-1);l+=dW(c.id)}};
   const placeAnc=(id,left,g,side)=>{if(done.has(id))return;done.add(id);
     const p=P(id),w=bw(id),F=p.father&&P(p.father)&&!done.has(p.father)?p.father:'',M=p.mother&&P(p.mother)&&!done.has(p.mother)?p.mother:'';
